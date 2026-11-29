@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""
+台北市信義區西村里・官方公開資訊自動同步腳本
+資料來源：臺北市鄰里服務網（https://li.taipei/cp.aspx?n=F836E18842FCE2FA）
+抓取西村里公開之：
+  1. 經費公告（里鄰建設服務經費收支結算表、成果季報表、睦鄰與資源回收明細）
+  2. 里公布欄（最新活動、宣導與公告）
+  3. 里鄰工作會報（歷次會議紀錄與資料）
+
+執行方式：
+  python3 scripts/sync_taipei_feeds.py
+會直接輸出 ../synced-feeds.js 供前端靜態網頁載入（可搭配 GitHub Actions 每日自動排程）。
+"""
+
+import html as html_lib
+import json
+import os
+import re
+import urllib.request
+from datetime import datetime, timezone, timedelta
+
+BASE_URL = "https://li.taipei/"
+XICUN_HOME = "https://li.taipei/cp.aspx?n=F836E18842FCE2FA"
+
+FEEDS = [
+    {
+        "key": "budget",
+        "label": "經費公告",
+        "url": "https://li.taipei/News.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF",
+        "limit": 20,
+    },
+    {
+        "key": "bulletin",
+        "label": "里公布欄",
+        "url": "https://li.taipei/News.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C",
+        "limit": 15,
+    },
+    {
+        "key": "meetings",
+        "label": "工作會報",
+        "url": "https://li.taipei/News.aspx?n=62F94D90910A7641&sms=60F627357A938927",
+        "limit": 15,
+    },
+]
+
+
+def roc_to_iso(roc_date: str) -> str:
+    """Convert '115-08-26' -> '2026-08-26'."""
+    m = re.match(r"^(\d{2,3})-(\d{1,2})-(\d{1,2})$", roc_date.strip())
+    if not m:
+        return roc_date.strip()
+    year = int(m.group(1)) + 1911
+    return f"{year:04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+
+
+def fetch_html(url: str) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; XicunWatchSync/1.0)",
+            "Accept-Language": "zh-TW,zh;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def parse_news_table(raw_html: str, feed_key: str, feed_label: str, limit: int):
+    items = []
+    # Match table rows in li.taipei News.aspx listing
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", raw_html, re.S | re.I)
+    for row in rows:
+        link_m = re.search(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', row, re.S | re.I)
+        if not link_m:
+            continue
+        href = html_lib.unescape(link_m.group(1)).strip()
+        if not (
+            "News_Content.aspx" in href
+            or "Download.ashx" in href
+            or href.startswith("http")
+        ):
+            continue
+
+        title = re.sub(r"<[^>]+>", "", link_m.group(2))
+        title = html_lib.unescape(title).strip()
+        title = re.sub(r"\s+", " ", title)
+        if not title or len(title) < 3:
+            continue
+
+        # Extract ROC date like 115-08-26
+        date_m = re.search(r"(\d{2,3}-\d{2}-\d{2})", row)
+        roc_date = date_m.group(1) if date_m else ""
+        iso_date = roc_to_iso(roc_date) if roc_date else ""
+
+        full_url = href if href.startswith("http") else (BASE_URL + href.lstrip("/"))
+        is_pdf = ".pdf" in full_url.lower() or "download.ashx" in full_url.lower()
+
+        items.append(
+            {
+                "feed": feed_key,
+                "feedLabel": feed_label,
+                "rocDate": roc_date,
+                "date": iso_date,
+                "title": title,
+                "url": full_url,
+                "isPdf": is_pdf,
+            }
+        )
+        if len(items) >= limit:
+            break
+    return items
+
+
+def main():
+    tw_tz = timezone(timedelta(hours=8))
+    synced_at = datetime.now(tw_tz).strftime("%Y-%m-%d %H:%M")
+
+    all_items = []
+    feed_status = []
+
+    for f in FEEDS:
+        try:
+            raw = fetch_html(f["url"])
+            parsed = parse_news_table(raw, f["key"], f["label"], f["limit"])
+            all_items.extend(parsed)
+            feed_status.append(
+                {
+                    "key": f["key"],
+                    "label": f["label"],
+                    "url": f["url"],
+                    "count": len(parsed),
+                    "ok": True,
+                }
+            )
+            print(f"[OK] {f['label']}: fetched {len(parsed)} items")
+        except Exception as exc:
+            feed_status.append(
+                {
+                    "key": f["key"],
+                    "label": f["label"],
+                    "url": f["url"],
+                    "count": 0,
+                    "ok": False,
+                    "error": str(exc),
+                }
+            )
+            print(f"[ERR] {f['label']}: {exc}")
+
+    # Sort all items newest first by ISO date
+    all_items.sort(key=lambda x: x.get("date") or "", reverse=True)
+
+    payload = {
+        "sourceName": "臺北市鄰里服務網（信義區西村里官方專區）",
+        "sourceUrl": XICUN_HOME,
+        "syncedAt": synced_at,
+        "feeds": feed_status,
+        "items": all_items,
+    }
+
+    out_path = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "synced-feeds.js")
+    )
+    with open(out_path, "w", encoding="utf-8") as fp:
+        fp.write("// Auto-generated by scripts/sync_taipei_feeds.py — DO NOT EDIT MANUALLY\n")
+        fp.write("window.XICUN_SYNCED_FEEDS = ")
+        json.dump(payload, fp, ensure_ascii=False, indent=2)
+        fp.write(";\n")
+
+    print(f"Wrote {len(all_items)} items to {out_path}")
+
+
+if __name__ == "__main__":
+    main()

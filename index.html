@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>台北市信義區西村里・里長監督網</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Sticky Progress Dashboard (Zero Wasted Space) -->
+    <header class="app-header">
+      <div id="dashboardTop"></div>
+      <button class="admin-toggle-btn hidden" id="adminToggleBtn" title="切換志工核實視角">🔧 核實</button>
+    </header>
+
+    <!-- Admin Notice Bar (Visible only in Admin Mode when issues enabled) -->
+    <div class="admin-banner hidden" id="adminBanner">
+      <span>🔧 <strong>志工核實模式</strong>：可查看聯絡電話並切換核實狀態。</span>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="app-main">
+      <!-- TAB 1: 政見查核（5G 政見 ＋ 既有方案標記 ＋ 跳轉過往紀錄） -->
+      <section class="tab-panel active" id="panel-promises">
+        <div class="origin-filter-row" id="originFilterRow"></div>
+        <div class="filter-bar" id="promiseFilterBar"></div>
+        <div class="card-list" id="promiseList"></div>
+      </section>
+
+      <!-- TAB 2: 過往紀錄（政見實作紀錄 ⇄ 官方經費＆外部公告即時同步） -->
+      <section class="tab-panel" id="panel-history">
+        <div class="subtab-bar" id="historySubtabBar">
+          <button class="subtab-btn active" data-hmode="records">📌 政見實作紀錄 <span id="recCountTag">(0)</span></button>
+          <button class="subtab-btn" data-hmode="feeds">🏛️ 官方經費＆公告 <span id="feedCountTag">(0)</span></button>
+        </div>
+
+        <!-- Mode A: 政見實作紀錄 -->
+        <div id="historyRecordsWrap">
+          <div class="history-toolbar">
+            <input type="text" id="historySearch" class="compact-search" placeholder="搜尋實作紀錄標題、經費、備註..." />
+            <button class="sort-btn" id="historySortBtn" title="切換時間排序">↓ 新到舊</button>
+          </div>
+          <div class="active-filter-banner hidden" id="historyFilterBanner"></div>
+          <div class="timeline-list" id="historyList"></div>
+        </div>
+
+        <!-- Mode B: 官方經費＆外部公告同步（li.taipei 真實公開資料） -->
+        <div id="historyFeedsWrap" class="hidden">
+          <div class="sync-meta-bar" id="syncMetaBar"></div>
+          <div class="chip-row" id="feedFilterChips"></div>
+          <div class="history-toolbar">
+            <input type="text" id="feedSearch" class="compact-search" placeholder="搜尋經費報表、收支結算、工作會報、公告..." />
+          </div>
+          <div class="timeline-list" id="feedList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 關於里長 -->
+      <section class="tab-panel" id="panel-profile">
+        <div id="profileContainer"></div>
+      </section>
+
+      <!-- 可選模組（預設關閉，可由 config.features 隨時開啟） -->
+      <section class="tab-panel" id="panel-issues">
+        <button class="primary-cta" id="openProposalModalBtn">
+          ＋ 提出問題 / 建議
+        </button>
+        <div class="chip-row" id="issueChips"></div>
+        <div class="card-list" id="issueList"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-meetings">
+        <div class="search-box">
+          <input type="text" id="meetingSearch" placeholder="搜尋會議主題、決議事項、日期..." />
+        </div>
+        <div class="card-list" id="meetingList"></div>
+      </section>
+
+      <!-- Legal & Compliance Footer -->
+      <footer class="site-footer">
+        <div class="footer-title">📢 民間非官方公民監督平台聲明</div>
+        <p>本網站為台北市信義區西村里里民自發建置之非營利公益監督平台，<strong>非台北市信義區公所或西村里辦公處官方網站</strong>。所有政見進度、會議紀錄與里民提案均秉持客觀事實與可查證原則公開呈現。</p>
+        <div class="footer-actions">
+          <div class="footer-row">
+            <strong>🏛️ 里辦公室澄清與進度補充窗口：</strong>
+            <span>若里長辦公室或相關單位對本網登載進度有補充說明或澄清，請來信 <code id="contactEmail">xicun.watch@example.com</code>，本網將於核對後同步原文刊登。</span>
+          </div>
+          <div class="footer-row" id="footerPrivacyRow">
+            <strong>🔒 個資與資料來源說明：</strong>
+            <span id="footerPrivacyText">本網站不蒐集任何一般訪客之個人資料，所有政見原文、會議摘要與實作進度皆依據公開資訊與可查證紀錄彙整。</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Bottom Fixed Tab Navigation (Dynamic based on config.features) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="主導覽列">
+      <button class="nav-item active" data-tab="promises">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">政見查核</span>
+      </button>
+      <button class="nav-item" data-tab="history">
+        <span class="nav-icon">🗂️</span>
+        <span class="nav-label">過往紀錄</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">關於里長</span>
+      </button>
+      <button class="nav-item" data-tab="issues">
+        <span class="nav-icon">🗣️</span>
+        <span class="nav-label">提案驗證</span>
+        <span class="nav-badge hidden" id="pendingBadge">0</span>
+      </button>
+      <button class="nav-item" data-tab="meetings">
+        <span class="nav-icon">📑</span>
+        <span class="nav-label">會議紀錄</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================
+       MODAL 1: 提出新建議 / 問題表單
+       ===================================== -->
+  <div class="modal-backdrop hidden" id="proposalModal" role="dialog" aria-modal="true" aria-label="提出西村里問題與建議">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>提出西村里問題 / 建議</h3>
+        <button class="close-btn" data-close="proposalModal">✕</button>
+      </div>
+      <form id="proposalForm" class="modal-body">
+        <div class="form-group">
+          <label for="fTitle">問題 / 建議標題 <span class="req">*</span></label>
+          <input type="text" id="fTitle" required maxlength="60" placeholder="例：乙區中庭路燈故障已一週未修" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="fCategory">對應施政方向 <span class="req">*</span></label>
+            <select id="fCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label for="fZone">所在區域 / 棟別 <span class="req">*</span></label>
+            <input type="text" id="fZone" required maxlength="20" placeholder="例：乙區 7 棟" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fDesc">具體問題說明 <span class="req">*</span></label>
+          <textarea id="fDesc" rows="3" required maxlength="400" placeholder="請說明地點、發生時間與期望改善方式..."></textarea>
+        </div>
+
+        <div class="divider-label">實名電話核實資料（前台絕不公開）</div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="fName">提案人真實姓名 <span class="req">*</span></label>
+            <input type="text" id="fName" required maxlength="20" placeholder="例：林志明" />
+          </div>
+          <div class="form-group">
+            <label for="fPhone">聯絡手機號碼 <span class="req">*</span></label>
+            <input type="tel" id="fPhone" required pattern="^09\d{8}$" placeholder="0912345678" />
+          </div>
+        </div>
+
+        <div class="privacy-notice">
+          🔒 <strong>個資保護聲明</strong>：您的姓名與手機號碼<strong>絕不會公開顯示於網站</strong>（前台僅顯示如「乙區 7 棟・林＊明」）。此資料僅供監督網志工進行「人工電話聯絡核實」與後續「邀請您親自驗證是否落實」使用，核實完成後嚴格保密、絕不外流。
+        </div>
+
+        <button type="submit" class="submit-btn">送出提案（等待人工電話核實）</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================
+       MODAL 2: 原提案人親自驗證視窗
+       ===================================== -->
+  <div class="modal-backdrop hidden" id="verifyModal" role="dialog" aria-modal="true" aria-label="原提案人親自驗證">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>原提案人親自驗證</h3>
+        <button class="close-btn" data-close="verifyModal">✕</button>
+      </div>
+      <form id="verifyForm" class="modal-body">
+        <input type="hidden" id="vIssueId" />
+        <div class="verify-target-box" id="vTargetInfo"></div>
+
+        <div class="form-group">
+          <label for="vPhoneLast4">請輸入原提案手機號碼「後 4 碼」核對身分 <span class="req">*</span></label>
+          <input type="tel" id="vPhoneLast4" required pattern="^\d{4}$" maxlength="4" placeholder="請輸入 4 位數字" />
+          <small class="hint-text" id="vHintText"></small>
+        </div>
+
+        <div class="form-group">
+          <label>您實地確認後的結果 <span class="req">*</span></label>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="vResult" value="verified_done" required />
+              <span>✅ <strong>確認已落實解決</strong><br/><small>問題已實際處理完成</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="vResult" value="verified_rejected" required />
+              <span>❌ <strong>尚未落實 / 退回追蹤</strong><br/><small>現場仍未解決或僅敷衍處理</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="vComment">原提案人實地驗證說明 <span class="req">*</span></label>
+          <textarea id="vComment" rows="3" required maxlength="200" placeholder="例：今天下午實地去看，路燈確實已經換新亮了 / 現場完全沒動工..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">送出本人驗證結果</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="synced-feeds.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

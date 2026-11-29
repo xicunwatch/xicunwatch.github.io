@@ -1,0 +1,1140 @@
+(function () {
+  const DATA = window.XICUN_DATA;
+  const API_URL = (DATA.config && DATA.config.apiEndpoint || "").trim();
+  const FEATURES = Object.assign(
+    { promises: true, history: true, profile: true, meetings: false, issues: false },
+    (DATA.config && DATA.config.features) || {}
+  );
+  const ENABLED_TABS = ["promises", "history", "profile", "issues", "meetings"].filter(k => FEATURES[k]);
+  const STORAGE_KEY = "xicun_watch_issues_v1";
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  async function fetchRemoteIssues() {
+    if (!API_URL) return;
+    try {
+      const res = await fetch(API_URL);
+      const json = await res.json();
+      if (json && json.ok && Array.isArray(json.issues)) {
+        state.issues = json.issues;
+        renderAll();
+      }
+    } catch (err) {
+      showToast("⚠️ 無法連線至線上資料庫，暫時顯示快取資料");
+    }
+  }
+
+  // App State
+  let state = {
+    activeTab: "promises",
+    adminMode: false,
+    promiseFilter: "all",
+    originFilter: "all",    // all | new | existing（篩選 全新承諾 vs 既有/常態項目）
+    issueFilter: "all",
+    historyMode: "records", // records (政見實作紀錄) | feeds (官方經費＆公告同步)
+    historyPromiseId: "",   // 從「政見查核」跳轉過來時鎖定的單條政見 ID
+    historyCategoryId: "",  // 或鎖定的 1G~5G 分類 ID
+    historySort: "desc",    // desc (新到舊) | asc (舊到新)
+    historyQuery: "",
+    feedFilter: "budget",   // budget (預設先看經費公告) | meetings | bulletin | all
+    feedQuery: "",
+    meetingQuery: "",
+    issues: loadIssues()
+  };
+
+  const ORIGIN_META = {
+    new_promise: { label: "🆕 全新承諾", cls: "origin-new", isExisting: false },
+    existing_program: { label: "⚠️ 既有方案", cls: "origin-existing", isExisting: true },
+    existing_org: { label: "⚠️ 既有組織", cls: "origin-existing", isExisting: true },
+    routine_budget: { label: "⚠️ 常態經費", cls: "origin-existing", isExisting: true }
+  };
+
+  function findPromiseMeta(promiseId) {
+    for (const g of DATA.promises) {
+      const found = g.items.find(i => i.id === promiseId);
+      if (found) return { group: g, item: found };
+    }
+    return null;
+  }
+
+  // 單一資料源計算：自動結合 DATA.history 算出單條政見的進度 %、狀態與關聯紀錄筆數
+  function getPromiseItemStats(item) {
+    const linked = DATA.history.filter(r => r.promiseId === item.id);
+    if (linked.length > 0) {
+      const avgPct = Math.round(
+        linked.reduce((sum, r) => sum + Math.max(0, Math.min(100, Number(r.progress) || 0)), 0) / linked.length
+      );
+      const allCompleted = linked.every(r => (Number(r.progress) || 0) >= 100 && !!r.completedDate);
+      const status = allCompleted ? "done" : (avgPct > 0 ? "in_progress" : "not_started");
+      return { pct: avgPct, status, count: linked.length, isDone: status === "done" };
+    }
+    const isDone = item.status === "done";
+    const pct = isDone ? 100 : (item.status === "in_progress" ? 50 : 0);
+    return { pct, status: item.status || "not_started", count: 0, isDone };
+  }
+
+  function calcElapsedDays(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const startUtc = Date.UTC(y, m - 1, d);
+    const diff = Math.floor((todayUtc - startUtc) / 86400000);
+    return diff >= 0 ? diff : null;
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+    renderStats();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Status Labels
+  const PROMISE_STATUS = {
+    not_started: { text: "尚未啟動", cls: "badge-not-started" },
+    in_progress: { text: "進行中", cls: "badge-progress" },
+    done: { text: "已落實", cls: "badge-done" },
+    stalled: { text: "延宕 / 待釐清", cls: "badge-stalled" }
+  };
+
+  const ISSUE_STATUS = {
+    pending_phone: { text: "待人工電話核實", cls: "badge-pending" },
+    tracking: { text: "已核實・追蹤中", cls: "badge-progress" },
+    awaiting_verify: { text: "待原提案人驗證", cls: "badge-pending" },
+    verified_done: { text: "提案人確認落實", cls: "badge-done" },
+    verified_rejected: { text: "提案人退回未落實", cls: "badge-rejected" }
+  };
+
+  function loadIssues() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DATA.initialIssues));
+  }
+
+  function saveIssues() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.issues));
+    } catch (e) {}
+  }
+
+  function maskName(name) {
+    if (!name) return "匿名里民";
+    if (name.length <= 1) return name;
+    if (name.length === 2) return name[0] + "＊";
+    return name[0] + "＊".repeat(name.length - 2) + name[name.length - 1];
+  }
+
+  function getCategoryName(catId) {
+    const found = DATA.promises.find(p => p.id === catId);
+    return found ? found.direction : "其他里政建議";
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.remove("hidden");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.add("hidden"), 3000);
+  }
+
+  // ==========================================
+  // Render Compact Top Dashboard:
+  // 完成/總量 + 整體百分比進度條 + 5G各自百分比 + 距下任倒數天數
+  // ==========================================
+  function calcDaysUntilTermEnd() {
+    const endStr = (DATA.config && DATA.config.termEndDate) || "2030-12-25";
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const [y, m, d] = endStr.split("-").map(Number);
+    const endUtc = Date.UTC(y, m - 1, d);
+    return Math.max(0, Math.ceil((endUtc - todayUtc) / 86400000));
+  }
+
+  function renderStats() {
+    const allItems = DATA.promises.flatMap(g => g.items);
+    const total = allItems.length;
+    const itemStats = allItems.map(i => getPromiseItemStats(i));
+    const done = itemStats.filter(s => s.isDone).length;
+    const overallPct = total ? Math.round(itemStats.reduce((sum, s) => sum + s.pct, 0) / total) : 0;
+    const daysLeft = calcDaysUntilTermEnd();
+    const startDisplay = ((DATA.config && DATA.config.termStartDate) || "2026-12-25").replace(/-/g, "/");
+    const endDisplay = ((DATA.config && DATA.config.termEndDate) || "2030-12-25").replace(/-/g, "/");
+
+    // 五大政見（1G ~ 5G）各自百分比（依底下實作進度自動計算）
+    const FIVE_G_LABELS = {
+      "cat-1g": "1G 開誠",
+      "cat-2g": "2G 關懷",
+      "cat-3g": "3G 宜居",
+      "cat-4g": "4G 安全",
+      "cat-5g": "5G 發展"
+    };
+    const fiveG = DATA.promises.filter(g => /^cat-[1-5]g$/.test(g.id));
+    const fiveGHtml = fiveG.map(g => {
+      const gStats = g.items.map(i => getPromiseItemStats(i));
+      const gPct = gStats.length
+        ? Math.round(gStats.reduce((sum, s) => sum + s.pct, 0) / gStats.length)
+        : 0;
+      const shortName = FIVE_G_LABELS[g.id] || g.code || "";
+      const isSelected = state.activeTab === "promises" && state.promiseFilter === g.id;
+      return `
+        <button class="dash-5g-cell ${isSelected ? "active-filter" : ""}" data-jump-promise="${esc(g.id)}" title="點擊查看 ${esc(g.direction)}">
+          <div class="dash-5g-name">${esc(shortName)}</div>
+          <div class="dash-5g-pct">${gPct}%</div>
+          <div class="dash-5g-bar"><div class="dash-5g-bar-fill" style="width:${gPct}%"></div></div>
+        </button>
+      `;
+    }).join("");
+
+    const dashEl = document.getElementById("dashboardTop");
+    if (dashEl) {
+      dashEl.innerHTML = `
+        <div class="dash-top-row">
+          <div class="dash-total">
+            <span class="dash-total-label">政見完成</span>
+            <span class="dash-total-num">${done} / ${total}</span>
+            <span class="dash-total-pct">(${overallPct}%)</span>
+          </div>
+          <div class="dash-countdown-wrap">
+            <div class="dash-countdown">距下任還剩 <strong>${daysLeft.toLocaleString("zh-TW")}</strong> 天</div>
+            <div class="dash-term-dates">上任 ${esc(startDisplay)} · 下任 ${esc(endDisplay)}</div>
+          </div>
+        </div>
+        <div class="dash-bar-track" aria-label="總政見完成進度 ${overallPct}%">
+          <div class="dash-bar-fill" style="width:${overallPct}%"></div>
+        </div>
+        <div class="dash-5g-grid">${fiveGHtml}</div>
+      `;
+    }
+
+    if (FEATURES.issues) {
+      const awaitingCount = state.issues.filter(
+        i => i.status === "awaiting_verify" || (state.adminMode && i.status === "pending_phone")
+      ).length;
+      const badge = document.getElementById("pendingBadge");
+      if (badge) {
+        if (awaitingCount > 0) {
+          badge.textContent = awaitingCount;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+    }
+  }
+
+  // ==========================================
+  // TAB 1: Chief Profile (關於里長 + 選舉公報完整原文)
+  // ==========================================
+  function renderProfile() {
+    const p = DATA.chiefProfile;
+    const container = document.getElementById("profileContainer");
+    if (!p || !container) return;
+
+    const gazetteBlocks = DATA.promises.map(g => {
+      const rows = g.items
+        .filter(item => !String(item.tag || "").startsWith("志工・"))
+        .map(item => `
+          <div class="gazette-item-row">
+            <strong>${esc(item.tag)}：</strong>${esc(item.title)}
+          </div>
+        `).join("");
+      return `
+        <div class="gazette-card">
+          <div class="gazette-card-head">
+            <div class="gazette-card-title">${esc(g.direction)}</div>
+            <button class="jump-track-btn" data-jump-promise="${esc(g.id)}">看落實進度 →</button>
+          </div>
+          ${rows}
+        </div>
+      `;
+    }).join("");
+
+    const teamsHtml = (p.volunteerTeams || []).map(t => `
+      <div class="team-pill-card">
+        <div class="team-pill-name">${esc(t.id)}、${esc(t.name)}</div>
+        <div class="team-pill-duty">${esc(t.duty)}</div>
+      </div>
+    `).join("");
+
+    const avatarHtml = p.avatar
+      ? `<img class="profile-avatar" src="${esc(p.avatar)}" alt="${esc(p.name)} 官方選舉公報照片" />`
+      : `<div class="profile-monogram" aria-label="${esc(p.name)}"><span class="profile-monogram-char">${esc((p.name || "里")[0])}</span><span class="profile-monogram-sub">里長</span></div>`;
+
+    container.innerHTML = `
+      <section class="profile-hero">
+        <div class="profile-hero-top">
+          ${avatarHtml}
+          <div>
+            <div class="profile-name-row">
+              <span class="profile-name">${esc(p.name)}</span>
+              <span class="ballot-badge">${esc(p.ballotNumber)} 號</span>
+              <span class="party-badge">${esc(p.party)}</span>
+            </div>
+            <div class="profile-role">${esc(p.title)}</div>
+          </div>
+        </div>
+
+        <div class="profile-slogan">「${esc(p.slogan)}」</div>
+
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="info-cell-label">出生年月日</div>
+            <div class="info-cell-val">${esc(p.birthDate)}</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-cell-label">性別 / 出生地</div>
+            <div class="info-cell-val">${esc(p.gender)}・${esc(p.birthPlace)}</div>
+          </div>
+        </div>
+
+        <ul class="declaration-list">
+          ${(p.declarations || []).map(d => `<li>☑ ${esc(d)}</li>`).join("")}
+        </ul>
+      </section>
+
+      <section class="profile-section">
+        <div class="profile-section-title">🎓 學歷 ＆ 經歷（選舉公報登載）</div>
+        <div style="display:grid; gap:12px;">
+          <div>
+            <div style="font-size:0.78rem; font-weight:800; color:var(--primary); margin-bottom:5px;">學歷</div>
+            <ul class="bullet-list">
+              ${(p.education || []).map(e => `<li>${esc(e)}</li>`).join("")}
+            </ul>
+          </div>
+          <div style="padding-top:10px; border-top:1px dashed var(--border);">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--primary); margin-bottom:5px;">經歷</div>
+            <ul class="bullet-list">
+              ${(p.experience || []).map(e => `<li>${esc(e)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-section">
+        <div class="profile-section-title">
+          <span>📜 選舉公報完整政見原文（5G 主軸）</span>
+          <button class="jump-track-btn" data-jump-promise="all">全部進度 →</button>
+        </div>
+        ${gazetteBlocks}
+
+        <div class="gazette-card" style="margin-bottom:0; border-left-color:var(--green);">
+          <div class="gazette-card-head">
+            <div class="gazette-card-title" style="color:var(--green);">成立「幸福志工聯盟」團隊協力 5G 政見落實</div>
+            <button class="jump-track-btn" data-jump-promise="all">看 5G 進度 →</button>
+          </div>
+          <div class="team-grid">${teamsHtml}</div>
+        </div>
+
+        <div class="source-caption">
+          📄 ${esc(p.sourceNote)}
+          ${p.gazettePortalUrl ? `<a href="${esc(p.gazettePortalUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; margin-left:4px;">中選會公報系統 ↗</a>` : ""}
+        </div>
+      </section>
+    `;
+  }
+
+  // ==========================================
+  // TAB 1: Promises (政見查核 ＋ 既有方案防割稻尾標記)
+  // ==========================================
+  function renderPromises() {
+    const originRowEl = document.getElementById("originFilterRow");
+    const filterBarEl = document.getElementById("promiseFilterBar");
+    const listEl = document.getElementById("promiseList");
+
+    const allItems = DATA.promises.flatMap(g => g.items);
+    const newCount = allItems.filter(i => i.origin === "new_promise").length;
+    const existingCount = allItems.length - newCount;
+
+    if (originRowEl) {
+      originRowEl.innerHTML = `
+        <button class="mini-pill-btn ${state.originFilter === "all" ? "active" : ""}" data-ofilter="all">全部 (${allItems.length})</button>
+        <button class="mini-pill-btn ${state.originFilter === "new" ? "active" : ""}" data-ofilter="new">🆕 全新承諾 (${newCount})</button>
+        <button class="mini-pill-btn ${state.originFilter === "existing" ? "active" : ""}" data-ofilter="existing">⚠️ 既有/常態 (${existingCount})</button>
+      `;
+    }
+
+    if (filterBarEl) {
+      if (state.promiseFilter === "all") {
+        filterBarEl.classList.add("hidden");
+        filterBarEl.innerHTML = "";
+      } else {
+        const activeGroup = DATA.promises.find(p => p.id === state.promiseFilter);
+        filterBarEl.classList.remove("hidden");
+        filterBarEl.innerHTML = `
+          <div class="active-filter-banner" style="width:100%; margin-bottom:0;">
+            <span>🔍 篩選中：<strong>${esc(activeGroup ? activeGroup.direction : state.promiseFilter)}</strong></span>
+            <button class="clear-filter-btn" data-pfilter="all">看全部 5G</button>
+          </div>
+        `;
+      }
+    }
+
+    const filteredGroups = state.promiseFilter === "all"
+      ? DATA.promises
+      : DATA.promises.filter(p => p.id === state.promiseFilter);
+
+    const cardsHtml = filteredGroups.map(group => {
+      const visibleItems = group.items.filter(item => {
+        if (state.originFilter === "all") return true;
+        const meta = ORIGIN_META[item.origin] || ORIGIN_META.new_promise;
+        return state.originFilter === "existing" ? meta.isExisting : !meta.isExisting;
+      });
+      if (visibleItems.length === 0) return "";
+
+      const gStats = group.items.map(i => getPromiseItemStats(i));
+      const total = group.items.length;
+      const done = gStats.filter(s => s.isDone).length;
+      const pct = total ? Math.round(gStats.reduce((sum, s) => sum + s.pct, 0) / total) : 0;
+
+      const itemsHtml = visibleItems.map(item => {
+        const info = getPromiseItemStats(item);
+        const st = PROMISE_STATUS[info.status] || PROMISE_STATUS.not_started;
+        const originMeta = ORIGIN_META[item.origin] || ORIGIN_META.new_promise;
+
+        const baselineHtml = item.baselineNote ? `
+          <div class="baseline-strip ${originMeta.isExisting ? "is-existing" : "is-new"}">
+            <span>${esc(item.baselineNote)}</span>
+            ${item.baselineFeed ? `<button class="baseline-link-btn" data-jump-feed="${esc(item.baselineFeed)}">查經費 →</button>` : ""}
+          </div>
+        ` : "";
+
+        return `
+          <div class="promise-item">
+            <div class="promise-item-head">
+              <div class="promise-item-title">
+                <span class="origin-badge ${originMeta.cls}">${originMeta.label}</span>
+                ${item.tag ? `<span class="promise-tag-pill">${esc(item.tag)}</span>` : ""}${esc(item.title)}
+              </div>
+              <span class="badge ${st.cls}">${st.text}</span>
+            </div>
+            ${baselineHtml}
+            <div class="promise-item-footer">
+              <div class="promise-mini-bar-wrap">
+                <div class="promise-mini-track">
+                  <div class="promise-mini-fill ${info.isDone ? "done" : ""}" style="width:${info.pct}%"></div>
+                </div>
+                <span class="promise-mini-pct">${info.pct}%</span>
+              </div>
+              <button class="jump-record-btn" data-jump-history-promise="${esc(item.id)}">
+                過往紀錄 (${info.count}) →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <article class="card">
+          <div class="promise-group-head">
+            <div class="card-title">${esc(group.direction)}</div>
+            <span class="badge badge-progress">${pct}% (${done}/${total})</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          ${itemsHtml}
+        </article>
+      `;
+    }).filter(Boolean).join("");
+
+    listEl.innerHTML = cardsHtml || `<div class="empty-state">此篩選條件下無對應政見項目。</div>`;
+  }
+
+  // ==========================================
+  // TAB 2: Issues & Proposer Verification
+  // ==========================================
+  function renderIssues() {
+    const chipsEl = document.getElementById("issueChips");
+    const listEl = document.getElementById("issueList");
+
+    const filterDefs = [
+      { id: "all", label: "全部提案" },
+      { id: "pending_phone", label: "待電話核實" },
+      { id: "tracking", label: "追蹤中" },
+      { id: "awaiting_verify", label: "待原提案人驗證" },
+      { id: "verified_done", label: "已驗證落實" },
+      { id: "verified_rejected", label: "退回未落實" }
+    ];
+
+    chipsEl.innerHTML = filterDefs
+      .map(f => `<button class="chip ${state.issueFilter === f.id ? "active" : ""}" data-ifilter="${f.id}">${f.label}</button>`)
+      .join("");
+
+    const filtered = state.issueFilter === "all"
+      ? state.issues
+      : state.issues.filter(i => i.status === state.issueFilter);
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">目前此分類尚無提案紀錄。</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(issue => {
+      const st = ISSUE_STATUS[issue.status] || ISSUE_STATUS.pending_phone;
+      const safeMasked = issue.proposerMasked || maskName(issue.proposerName);
+      const displayPerson = (!API_URL && state.adminMode && issue.proposerName)
+        ? `${esc(issue.zone)}・${esc(issue.proposerName)}`
+        : `${esc(issue.zone)}・${esc(safeMasked)}`;
+
+      const adminPhoneHtml = (!API_URL && state.adminMode && issue.proposerPhone)
+        ? `<div class="admin-phone-tag">📞 志工核實專線：${esc(issue.proposerPhone)}（${esc(issue.proposerName)}）</div>`
+        : "";
+
+      let verifyResultHtml = "";
+      if (issue.verification) {
+        const isRej = issue.status === "verified_rejected";
+        verifyResultHtml = `
+          <div class="verify-box ${isRej ? "rejected" : ""}">
+            <strong>${isRej ? "❌ 原提案人退回" : "✅ 原提案人已親自驗證"}（${esc(issue.verification.date)}）：</strong><br/>
+            ${esc(issue.verification.comment)}
+          </div>
+        `;
+      }
+
+      let actionsHtml = "";
+      const btns = [];
+
+      if (issue.status === "awaiting_verify" || issue.status === "verified_rejected") {
+        btns.push(`<button class="btn-sm btn-verify" data-open-verify="${esc(issue.id)}">✍️ 我是原提案人，前往驗證</button>`);
+      }
+
+      if (!API_URL && state.adminMode) {
+        if (issue.status === "pending_phone") {
+          btns.push(`<button class="btn-sm btn-admin" data-admin-next="${esc(issue.id)}" data-next="tracking">✅ 標記：電話核實通過</button>`);
+        } else if (issue.status === "tracking") {
+          btns.push(`<button class="btn-sm btn-admin" data-admin-next="${esc(issue.id)}" data-next="awaiting_verify">📣 通知原提案人驗證</button>`);
+        }
+      }
+
+      if (btns.length > 0) {
+        actionsHtml = `<div class="card-actions">${btns.join("")}</div>`;
+      }
+
+      const officialReplyHtml = issue.officialReply
+        ? `<div class="official-reply-box"><strong>🏛️ 里辦／相關單位回應：</strong>${esc(issue.officialReply)}</div>`
+        : "";
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title">${esc(issue.title)}</div>
+            <span class="badge ${st.cls}">${st.text}</span>
+          </div>
+          <div class="card-meta">
+            <span>📍 ${displayPerson}</span>
+            <span>🏷️ ${esc(getCategoryName(issue.categoryId).replace(/^[一二三四五六七八九十]+、/, ""))}</span>
+            <span>📅 ${esc(issue.createdAt)}</span>
+          </div>
+          ${adminPhoneHtml}
+          <div class="card-desc">${esc(issue.description)}</div>
+          ${issue.adminNote ? `<div class="action-log"><strong>追蹤備註：</strong>${esc(issue.adminNote)}</div>` : ""}
+          ${officialReplyHtml}
+          ${verifyResultHtml}
+          ${actionsHtml}
+        </article>
+      `;
+    }).join("");
+  }
+
+  // ==========================================
+  // TAB 2: History (政見實作紀錄 ⇄ 官方經費＆公告同步)
+  // ==========================================
+  function renderHistory() {
+    const synced = window.XICUN_SYNCED_FEEDS || { items: [], feeds: [], syncedAt: "尚未同步" };
+    const recCountEl = document.getElementById("recCountTag");
+    const feedCountEl = document.getElementById("feedCountTag");
+    if (recCountEl) recCountEl.textContent = `(${DATA.history.length})`;
+    if (feedCountEl) feedCountEl.textContent = `(${(synced.items || []).length})`;
+
+    document.querySelectorAll("#historySubtabBar .subtab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.hmode === state.historyMode);
+    });
+
+    const recWrap = document.getElementById("historyRecordsWrap");
+    const feedWrap = document.getElementById("historyFeedsWrap");
+    if (recWrap) recWrap.classList.toggle("hidden", state.historyMode !== "records");
+    if (feedWrap) feedWrap.classList.toggle("hidden", state.historyMode !== "feeds");
+
+    renderOfficialFeeds();
+
+    const sortBtn = document.getElementById("historySortBtn");
+    if (sortBtn) {
+      sortBtn.textContent = state.historySort === "desc" ? "↓ 新到舊" : "↑ 舊到新";
+    }
+
+    const bannerEl = document.getElementById("historyFilterBanner");
+    if (bannerEl) {
+      if (state.historyPromiseId) {
+        const meta = findPromiseMeta(state.historyPromiseId);
+        const label = meta
+          ? `${meta.group.shortLabel || meta.group.code}｜${meta.item.tag || meta.item.title}`
+          : state.historyPromiseId;
+        bannerEl.innerHTML = `
+          <span>🔍 對應政見：<strong>${esc(label)}</strong></span>
+          <button class="clear-filter-btn" id="clearHistoryFilterBtn">看全部紀錄</button>
+        `;
+        bannerEl.classList.remove("hidden");
+      } else {
+        bannerEl.classList.add("hidden");
+      }
+    }
+
+    const q = state.historyQuery.trim().toLowerCase();
+    const filtered = DATA.history
+      .filter(r => {
+        const matchPromise = !state.historyPromiseId || r.promiseId === state.historyPromiseId;
+        const matchQ = !q || (String(r.title || "") + String(r.note || "") + String(r.budget || "") + String(r.proposedDate || "")).toLowerCase().includes(q);
+        return matchPromise && matchQ;
+      })
+      .sort((a, b) => {
+        const da = String(a.proposedDate || "");
+        const db = String(b.proposedDate || "");
+        return state.historySort === "desc" ? db.localeCompare(da) : da.localeCompare(db);
+      });
+
+    const listEl = document.getElementById("historyList");
+    if (DATA.history.length === 0) {
+      const msg = state.historyPromiseId
+        ? "此條政見目前尚無任何具體實作紀錄（0 筆）。可切換上方「🏛️ 官方經費＆公告」檢視臺北市政府原始經費報表。"
+        : "目前尚未建入鄭鴻麗之具體實作紀錄；你也可以切換上方「🏛️ 官方經費＆公告」直接查看已從臺北市政府同步的 46 筆西村里經費與會報原檔。";
+      listEl.innerHTML = `<div class="empty-state"><strong>尚無實作紀錄（0 筆）</strong><br/><span style="font-size:0.8rem;">${esc(msg)}</span></div>`;
+      return;
+    }
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">此條件下尚無對應紀錄（0 筆）。</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(r => {
+      const pct = Math.max(0, Math.min(100, Number(r.progress) || 0));
+      const isDone = pct >= 100 && !!r.completedDate;
+      const isZero = pct === 0 && !r.completedDate;
+      const catGroup = DATA.promises.find(p => p.id === r.categoryId);
+      const catLabel = catGroup ? (catGroup.shortLabel || catGroup.code) : "一般事項";
+
+      const isExistingRec = r.recordType === "existing";
+      const recTypeBadge = r.recordType
+        ? `<span class="origin-badge ${isExistingRec ? "origin-existing" : "origin-new"}">${isExistingRec ? "⚠️ 延續既有/常態" : "🆕 新增實作"}</span>`
+        : "";
+
+      let completedText = "尚未完成";
+      if (r.completedDate) {
+        completedText = r.completedDate;
+      } else {
+        const elapsed = calcElapsedDays(r.proposedDate);
+        if (elapsed !== null) completedText = `尚未完成（已 ${elapsed} 天）`;
+      }
+
+      const cardCls = isDone ? "is-done" : (isZero ? "is-stalled" : "");
+      const pctCls = isDone ? "done" : (isZero ? "zero" : "");
+
+      return `
+        <article class="record-card ${cardCls}">
+          <div class="record-top-row">
+            <div>${recTypeBadge}<span class="promise-tag-pill" style="margin-right:0;">${esc(catLabel)}</span></div>
+            <span class="record-pct ${pctCls}">${pct}%</span>
+          </div>
+          <div class="record-title">${esc(r.title)}</div>
+          ${r.budget ? `<div class="record-meta-tags"><span class="record-budget-tag">💰 經費來源：${esc(r.budget)}</span></div>` : ""}
+          <div class="record-dates">
+            <div class="record-date-box">
+              <div class="record-date-lbl">提案日期</div>
+              <div class="record-date-val">${esc(r.proposedDate || "未載明")}</div>
+            </div>
+            <div class="record-date-box">
+              <div class="record-date-lbl">完成日期</div>
+              <div class="record-date-val ${isDone ? "done" : "pending"}">${esc(completedText)}</div>
+            </div>
+          </div>
+          <div class="record-progress-track">
+            <div class="record-progress-fill ${isDone ? "done" : ""}" style="width:${pct}%"></div>
+          </div>
+          ${r.note ? `<div class="record-note">${esc(r.note)}</div>` : ""}
+          ${r.sourceUrl ? `<a class="record-source-link" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">🔗 查核佐證：${esc(r.sourceLabel || "開啟官方原始連結")} ↗</a>` : ""}
+        </article>
+      `;
+    }).join("");
+  }
+
+  function renderOfficialFeeds() {
+    const synced = window.XICUN_SYNCED_FEEDS;
+    const metaEl = document.getElementById("syncMetaBar");
+    const chipsEl = document.getElementById("feedFilterChips");
+    const listEl = document.getElementById("feedList");
+    if (!metaEl || !chipsEl || !listEl) return;
+
+    if (!synced || !Array.isArray(synced.items)) {
+      metaEl.innerHTML = `<span>尚未同步外部官方資料，請執行 <code>python3 scripts/sync_taipei_feeds.py</code></span>`;
+      listEl.innerHTML = `<div class="empty-state">尚未載入外部同步資料。</div>`;
+      return;
+    }
+
+    metaEl.innerHTML = `
+      <span>✅ 已同步：<strong>${esc(synced.sourceName)}</strong>（${esc(synced.syncedAt)}）</span>
+      <a href="${esc(synced.sourceUrl)}" target="_blank" rel="noopener noreferrer">前往官方原站 ↗</a>
+    `;
+
+    const counts = {
+      all: synced.items.length,
+      budget: synced.items.filter(x => x.feed === "budget").length,
+      meetings: synced.items.filter(x => x.feed === "meetings").length,
+      bulletin: synced.items.filter(x => x.feed === "bulletin").length
+    };
+
+    const feedTabs = [
+      { id: "budget", label: `💰 經費公告 (${counts.budget})` },
+      { id: "meetings", label: `📑 工作會報 (${counts.meetings})` },
+      { id: "bulletin", label: `📢 里公布欄 (${counts.bulletin})` },
+      { id: "all", label: `全部 (${counts.all})` }
+    ];
+
+    chipsEl.innerHTML = feedTabs
+      .map(t => `<button class="chip ${state.feedFilter === t.id ? "active" : ""}" data-ffilter="${t.id}">${t.label}</button>`)
+      .join("");
+
+    const q = state.feedQuery.trim().toLowerCase();
+    const filtered = synced.items.filter(it => {
+      const matchType = state.feedFilter === "all" || it.feed === state.feedFilter;
+      const matchQ = !q || (String(it.title || "") + String(it.date || "") + String(it.rocDate || "")).toLowerCase().includes(q);
+      return matchType && matchQ;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">找不到符合條件的官方公告或經費報表。</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(it => {
+      const typeCls = it.feed === "budget" ? "feed-budget" : (it.feed === "meetings" ? "feed-meetings" : "feed-bulletin");
+      const badgeCls = it.feed === "budget" ? "origin-existing" : "origin-new";
+      const fileTag = it.isPdf ? "📄 PDF 官方原檔" : "🌐 官方公告頁";
+      return `
+        <a class="feed-card ${typeCls}" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="feed-card-top">
+            <span class="origin-badge ${badgeCls}">${esc(it.feedLabel)}</span>
+            <span class="feed-date">${esc(it.date || it.rocDate)} ${it.rocDate ? `(民國${esc(it.rocDate)})` : ""}</span>
+          </div>
+          <div class="feed-title">${esc(it.title)}</div>
+          <div class="feed-ext-hint">${fileTag}・點擊直接查證 ↗</div>
+        </a>
+      `;
+    }).join("");
+  }
+
+  // ==========================================
+  // TAB 4: Meetings
+  // ==========================================
+  function renderMeetings() {
+    const q = state.meetingQuery.trim().toLowerCase();
+    const filtered = DATA.meetings.filter(m => {
+      const text = (m.title + m.summary + m.date + m.type + (m.resolutions || []).join(" ")).toLowerCase();
+      return !q || text.includes(q);
+    });
+
+    const listEl = document.getElementById("meetingList");
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">找不到符合條件的會議紀錄。</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((m, idx) => `
+      <article class="card">
+        <div class="card-top">
+          <div class="card-title">${m.title}</div>
+          <span class="badge badge-progress">${m.type}</span>
+        </div>
+        <div class="card-meta">
+          <span>📅 ${m.date}</span>
+          <span>👥 ${m.attendance}</span>
+        </div>
+        <div class="card-desc">${m.summary}</div>
+        <button class="toggle-detail-btn" data-toggle-meeting="md-${idx}">▾ 展開決議事項 (${m.resolutions.length})</button>
+        <div class="meeting-details hidden" id="md-${idx}">
+          <strong>核心決議與追蹤事項：</strong>
+          <ul>${m.resolutions.map(r => `<li>${r}</li>`).join("")}</ul>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function renderAll() {
+    renderStats();
+    renderProfile();
+    renderPromises();
+    renderIssues();
+    renderHistory();
+    renderMeetings();
+  }
+
+  // ==========================================
+  // Populate Proposal Form Categories
+  // ==========================================
+  function initFormOptions() {
+    const select = document.getElementById("fCategory");
+    select.innerHTML = DATA.promises
+      .map(p => `<option value="${p.id}">${p.direction}</option>`)
+      .join("");
+  }
+
+  // ==========================================
+  // Event Listeners
+  // ==========================================
+  // Bottom Nav Tabs
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Admin Mode Toggle
+  const adminBtn = document.getElementById("adminToggleBtn");
+  const adminBanner = document.getElementById("adminBanner");
+  adminBtn.addEventListener("click", () => {
+    state.adminMode = !state.adminMode;
+    adminBtn.classList.toggle("active", state.adminMode);
+    adminBanner.classList.toggle("hidden", !state.adminMode);
+    renderAll();
+    showToast(state.adminMode ? "已切換為志工核實視角" : "已切回一般里民公開視角");
+  });
+
+  // Delegated Clicks (Chips, Jump, Verify, Admin Actions, Meeting Accordion)
+  document.addEventListener("click", e => {
+    const jumpBtn = e.target.closest("[data-jump-promise]");
+    if (jumpBtn) {
+      const targetId = jumpBtn.dataset.jumpPromise;
+      // 若已在政見分頁且點同一個 5G 格，再次點擊切換回「全部」
+      if (state.activeTab === "promises" && state.promiseFilter === targetId && jumpBtn.classList.contains("dash-5g-cell")) {
+        state.promiseFilter = "all";
+      } else {
+        state.promiseFilter = targetId;
+      }
+      renderPromises();
+      switchTab("promises");
+      return;
+    }
+
+    const jumpHistBtn = e.target.closest("[data-jump-history-promise]");
+    if (jumpHistBtn) {
+      state.historyMode = "records";
+      state.historyPromiseId = jumpHistBtn.dataset.jumpHistoryPromise;
+      renderHistory();
+      switchTab("history");
+      return;
+    }
+
+    const jumpFeedBtn = e.target.closest("[data-jump-feed]");
+    if (jumpFeedBtn) {
+      state.historyMode = "feeds";
+      state.feedFilter = jumpFeedBtn.dataset.jumpFeed || "budget";
+      renderHistory();
+      switchTab("history");
+      return;
+    }
+
+    const oFilterBtn = e.target.closest("[data-ofilter]");
+    if (oFilterBtn) {
+      state.originFilter = oFilterBtn.dataset.ofilter;
+      renderPromises();
+      return;
+    }
+
+    const hModeBtn = e.target.closest("[data-hmode]");
+    if (hModeBtn) {
+      state.historyMode = hModeBtn.dataset.hmode;
+      renderHistory();
+      return;
+    }
+
+    const fFilterBtn = e.target.closest("[data-ffilter]");
+    if (fFilterBtn) {
+      state.feedFilter = fFilterBtn.dataset.ffilter;
+      renderOfficialFeeds();
+      return;
+    }
+
+    if (e.target.id === "clearHistoryFilterBtn") {
+      state.historyPromiseId = "";
+      renderHistory();
+      return;
+    }
+
+    if (e.target.id === "historySortBtn") {
+      state.historySort = state.historySort === "desc" ? "asc" : "desc";
+      renderHistory();
+      return;
+    }
+
+    const pChip = e.target.closest("[data-pfilter]");
+    if (pChip) {
+      state.promiseFilter = pChip.dataset.pfilter;
+      renderPromises();
+      renderStats();
+      return;
+    }
+
+    const iChip = e.target.closest("[data-ifilter]");
+    if (iChip) {
+      state.issueFilter = iChip.dataset.ifilter;
+      renderIssues();
+      return;
+    }
+
+    const hChip = e.target.closest("[data-hyear]");
+    if (hChip) {
+      state.historyYear = hChip.dataset.hyear;
+      renderHistory();
+      return;
+    }
+
+    const mBtn = e.target.closest("[data-toggle-meeting]");
+    if (mBtn) {
+      const el = document.getElementById(mBtn.dataset.toggleMeeting);
+      if (el) {
+        const isHidden = el.classList.toggle("hidden");
+        mBtn.textContent = (isHidden ? "▾ 展開" : "▴ 收合") + mBtn.textContent.slice(4);
+      }
+      return;
+    }
+
+    const closeBtn = e.target.closest("[data-close]");
+    if (closeBtn) {
+      document.getElementById(closeBtn.dataset.close).classList.add("hidden");
+      return;
+    }
+
+    const openVerify = e.target.closest("[data-open-verify]");
+    if (openVerify) {
+      openVerifyModal(openVerify.dataset.openVerify);
+      return;
+    }
+
+    const adminNext = e.target.closest("[data-admin-next]");
+    if (adminNext) {
+      const id = adminNext.dataset.adminNext;
+      const next = adminNext.dataset.next;
+      const target = state.issues.find(i => i.id === id);
+      if (target) {
+        target.status = next;
+        const today = new Date().toISOString().slice(0, 10);
+        if (next === "tracking") {
+          target.adminNote = `${today} 志工已人工電話核實為本里住戶，正式立案列管追蹤。`;
+          showToast("已標記為電話核實通過並立案！");
+        } else if (next === "awaiting_verify") {
+          target.adminNote = `${today} 案件已進入檢核點，已通知原提案人實地確認並上網驗證。`;
+          showToast("已推送至「待原提案人驗證」！");
+        }
+        saveIssues();
+        renderAll();
+      }
+      return;
+    }
+  });
+
+  // Search Inputs
+  document.getElementById("historySearch").addEventListener("input", e => {
+    state.historyQuery = e.target.value;
+    renderHistory();
+  });
+
+  const feedSearchEl = document.getElementById("feedSearch");
+  if (feedSearchEl) {
+    feedSearchEl.addEventListener("input", e => {
+      state.feedQuery = e.target.value;
+      renderOfficialFeeds();
+    });
+  }
+
+  document.getElementById("meetingSearch").addEventListener("input", e => {
+    state.meetingQuery = e.target.value;
+    renderMeetings();
+  });
+
+  // Open Proposal Modal
+  document.getElementById("openProposalModalBtn").addEventListener("click", () => {
+    document.getElementById("proposalModal").classList.remove("hidden");
+  });
+
+  // Submit New Proposal
+  document.getElementById("proposalForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const today = new Date().toISOString().slice(0, 10);
+    const payload = {
+      action: "create",
+      title: document.getElementById("fTitle").value.trim(),
+      categoryId: document.getElementById("fCategory").value,
+      zone: document.getElementById("fZone").value.trim(),
+      description: document.getElementById("fDesc").value.trim(),
+      proposerName: document.getElementById("fName").value.trim(),
+      proposerPhone: document.getElementById("fPhone").value.trim()
+    };
+
+    if (API_URL) {
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!json.ok) {
+          showToast("❌ " + (json.error || "送出失敗，請稍後再試"));
+          return;
+        }
+        e.target.reset();
+        document.getElementById("proposalModal").classList.add("hidden");
+        state.issueFilter = "all";
+        showToast("✅ 提案已送出！將由志工人工電話核實後正式列管");
+        await fetchRemoteIssues();
+      } catch (err) {
+        showToast("❌ 網路連線失敗，請稍後重試");
+      }
+      return;
+    }
+
+    const newIssue = {
+      id: "ISS-" + Date.now().toString().slice(-6),
+      title: payload.title,
+      categoryId: payload.categoryId,
+      zone: payload.zone,
+      description: payload.description,
+      proposerName: payload.proposerName,
+      proposerPhone: payload.proposerPhone,
+      createdAt: today,
+      status: "pending_phone",
+      adminNote: `${today} 已收到提案，等待志工人工電話聯絡核實。`,
+      verification: null
+    };
+
+    state.issues.unshift(newIssue);
+    saveIssues();
+    e.target.reset();
+    document.getElementById("proposalModal").classList.add("hidden");
+    state.issueFilter = "all";
+    renderAll();
+    showToast("提案已送出！將由志工人工電話核實後正式列管");
+  });
+
+  // Open Verify Modal
+  function openVerifyModal(issueId) {
+    const issue = state.issues.find(i => i.id === issueId);
+    if (!issue) return;
+    const safeMasked = issue.proposerMasked || maskName(issue.proposerName);
+    document.getElementById("vIssueId").value = issue.id;
+    document.getElementById("vTargetInfo").innerHTML = `
+      <strong>${esc(issue.title)}</strong><br/>
+      <span style="color:#64748b;">原提案人：${esc(issue.zone)}・${esc(safeMasked)}</span>
+    `;
+    document.getElementById("vHintText").textContent =
+      (!API_URL && state.adminMode && issue.proposerPhone)
+        ? `（志工模式提示：此提案手機後 4 碼為 ${issue.proposerPhone.slice(-4)}）`
+        : "僅原提案人可輸入當初留存的手機後 4 碼送出驗證結果。";
+    document.getElementById("verifyForm").reset();
+    document.getElementById("verifyModal").classList.remove("hidden");
+  }
+
+  // Submit Proposer Verification
+  document.getElementById("verifyForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const id = document.getElementById("vIssueId").value;
+    const last4 = document.getElementById("vPhoneLast4").value.trim();
+    const result = document.querySelector('input[name="vResult"]:checked').value;
+    const comment = document.getElementById("vComment").value.trim();
+
+    if (API_URL) {
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "verify", id, phoneLast4: last4, result, comment })
+        });
+        const json = await res.json();
+        if (!json.ok) {
+          showToast("❌ " + (json.error || "驗證失敗"));
+          return;
+        }
+        document.getElementById("verifyModal").classList.add("hidden");
+        showToast(result === "verified_done" ? "✅ 已記錄您的驗證：確認落實！" : "❌ 已記錄您的驗證：退回未落實！");
+        await fetchRemoteIssues();
+      } catch (err) {
+        showToast("❌ 網路連線失敗，請稍後重試");
+      }
+      return;
+    }
+
+    const issue = state.issues.find(i => i.id === id);
+    if (!issue) return;
+
+    if (issue.proposerPhone.slice(-4) !== last4) {
+      showToast("❌ 手機號碼後 4 碼不符，僅限原提案人本人驗證");
+      return;
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    issue.status = result;
+    issue.verification = { date: today, comment };
+    saveIssues();
+    document.getElementById("verifyModal").classList.add("hidden");
+    renderAll();
+    showToast(result === "verified_done" ? "✅ 已記錄您的驗證：確認落實！" : "❌ 已記錄您的驗證：退回未落實！");
+  });
+
+  function applyFeatureFlags() {
+    const nav = document.getElementById("bottomNav");
+    let visibleCount = 0;
+
+    document.querySelectorAll("#bottomNav .nav-item").forEach(btn => {
+      const tab = btn.dataset.tab;
+      const enabled = !!FEATURES[tab];
+      btn.classList.toggle("hidden", !enabled);
+      if (enabled) visibleCount++;
+    });
+
+    if (nav && visibleCount > 0) {
+      nav.style.gridTemplateColumns = `repeat(${visibleCount}, 1fr)`;
+    }
+
+    ["profile", "promises", "issues", "history", "meetings"].forEach(tab => {
+      const panel = document.getElementById("panel-" + tab);
+      if (panel && !FEATURES[tab]) {
+        panel.classList.add("hidden");
+      }
+    });
+
+    // 若關閉「提案」模組，同步隱藏志工核實鈕與個資蒐集字樣，維持零個資純查核架構
+    if (!FEATURES.issues || API_URL) {
+      adminBtn.classList.add("hidden");
+    }
+    const privacyText = document.getElementById("footerPrivacyText");
+    if (privacyText) {
+      privacyText.textContent = FEATURES.issues
+        ? "提案留存之真實姓名與手機僅供志工電話核實與原提案人驗證，前台一律去識別化且不公開。欲查詢或申請刪除個人資料，請來信上述信箱辦理。"
+        : "本網站不蒐集任何訪客之個人資料，所有選舉公報政見原文、具體實作紀錄與會議摘要皆依據公開資訊與可查證事實彙整。";
+    }
+
+    const defaultTab = (DATA.config && FEATURES[DATA.config.defaultTab])
+      ? DATA.config.defaultTab
+      : (ENABLED_TABS[0] || "profile");
+    switchTab(defaultTab);
+  }
+
+  // Init
+  if (DATA.config && DATA.config.contactEmail) {
+    const emailEl = document.getElementById("contactEmail");
+    if (emailEl) emailEl.textContent = DATA.config.contactEmail;
+  }
+  initFormOptions();
+  applyFeatureFlags();
+  renderAll();
+  if (FEATURES.issues) {
+    fetchRemoteIssues();
+  }
+})();
