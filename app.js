@@ -244,24 +244,44 @@
     const container = document.getElementById("profileContainer");
     if (!p || !container) return;
 
-    const gazetteBlocks = DATA.promises.map(g => {
-      const rows = g.items
-        .filter(item => !String(item.tag || "").startsWith("志工・"))
-        .map(item => `
-          <div class="gazette-item-row">
-            <strong>${esc(item.tag)}：</strong>${esc(item.title)}
+    const gazetteBlocks = DATA.promises
+      .filter(g => !g.isLeaflet)
+      .map(g => {
+        const rows = g.items
+          .filter(item => !String(item.tag || "").startsWith("志工・"))
+          .map(item => `
+            <div class="gazette-item-row">
+              <strong>${esc(item.tag)}：</strong>${esc(item.title)}
+            </div>
+          `).join("");
+        return `
+          <div class="gazette-card">
+            <div class="gazette-card-head">
+              <div class="gazette-card-title">${esc(g.direction)}</div>
+              <button class="jump-track-btn" data-jump-promise="${esc(g.id)}">看落實進度 →</button>
+            </div>
+            ${rows}
           </div>
-        `).join("");
-      return `
-        <div class="gazette-card">
-          <div class="gazette-card-head">
-            <div class="gazette-card-title">${esc(g.direction)}</div>
-            <button class="jump-track-btn" data-jump-promise="${esc(g.id)}">看落實進度 →</button>
-          </div>
-          ${rows}
+        `;
+      }).join("");
+
+    const leafletGroup = DATA.promises.find(g => g.isLeaflet);
+    const leafletSectionHtml = leafletGroup ? `
+      <section class="profile-section" style="border-left: 3px solid #d97706;">
+        <div class="profile-section-title">
+          <span>📣 競選文宣原文｜${esc(p.campaignLeafletTitle || leafletGroup.shortLabel)}</span>
+          <button class="jump-track-btn" data-jump-promise="${esc(leafletGroup.id)}">查核 4 大承諾 →</button>
         </div>
-      `;
-    }).join("");
+        ${p.campaignLeafletIntro ? `<div class="profile-slogan" style="margin-top:0; margin-bottom:8px; border-left-color:#d97706; background:#fffbeb; color:#78350f;">${esc(p.campaignLeafletIntro)}</div>` : ""}
+        ${leafletGroup.items.map((item, idx) => `
+          <div class="gazette-card" style="border-left-color:#d97706;">
+            <div class="gazette-item-row" style="margin-top:0;">
+              <strong>${["一", "二", "三", "四", "五"][idx] || (idx + 1)}、${esc(item.tag)}：</strong>${esc(item.title)}
+            </div>
+          </div>
+        `).join("")}
+      </section>
+    ` : "";
 
     const teamsHtml = (p.volunteerTeams || []).map(t => `
       <div class="team-pill-card">
@@ -324,6 +344,8 @@
         </div>
       </section>
 
+      ${leafletSectionHtml}
+
       <section class="profile-section">
         <div class="profile-section-title">
           <span>📜 選舉公報完整政見原文（5G 主軸）</span>
@@ -356,12 +378,15 @@
     const listEl = document.getElementById("promiseList");
 
     const allItems = DATA.promises.flatMap(g => g.items);
+    const leafletGroup = DATA.promises.find(g => g.isLeaflet);
+    const leafletCount = leafletGroup ? leafletGroup.items.length : 0;
     const newCount = allItems.filter(i => i.origin === "new_promise").length;
     const existingCount = allItems.length - newCount;
 
     if (originRowEl) {
       originRowEl.innerHTML = `
-        <button class="mini-pill-btn ${state.originFilter === "all" ? "active" : ""}" data-ofilter="all">全部 (${allItems.length})</button>
+        <button class="mini-pill-btn ${state.originFilter === "all" && state.promiseFilter === "all" ? "active" : ""}" data-ofilter="all">全部 (${allItems.length})</button>
+        ${leafletGroup ? `<button class="mini-pill-btn ${state.promiseFilter === leafletGroup.id ? "active" : ""}" data-pfilter="${esc(leafletGroup.id)}">🔥 三區共好 (${leafletCount})</button>` : ""}
         <button class="mini-pill-btn ${state.originFilter === "new" ? "active" : ""}" data-ofilter="new">🆕 全新承諾 (${newCount})</button>
         <button class="mini-pill-btn ${state.originFilter === "existing" ? "active" : ""}" data-ofilter="existing">⚠️ 既有/常態 (${existingCount})</button>
       `;
@@ -437,8 +462,9 @@
         `;
       }).join("");
 
+      const leafletAccent = group.isLeaflet ? ' style="border-left: 3px solid #d97706;"' : "";
       return `
-        <article class="card">
+        <article class="card"${leafletAccent}>
           <div class="promise-group-head">
             <div class="card-title">${esc(group.direction)}</div>
             <span class="badge badge-progress">${pct}% (${done}/${total})</span>
@@ -526,8 +552,9 @@
         ? `<div class="official-reply-box"><strong>🏛️ 里辦／相關單位回應：</strong>${esc(issue.officialReply)}</div>`
         : "";
 
+      const leafletAccent = group.isLeaflet ? ' style="border-left: 3px solid #d97706;"' : "";
       return `
-        <article class="card">
+        <article class="card"${leafletAccent}>
           <div class="card-top">
             <div class="card-title">${esc(issue.title)}</div>
             <span class="badge ${st.cls}">${st.text}</span>
@@ -845,7 +872,11 @@
     const oFilterBtn = e.target.closest("[data-ofilter]");
     if (oFilterBtn) {
       state.originFilter = oFilterBtn.dataset.ofilter;
+      if (state.originFilter === "all") {
+        state.promiseFilter = "all";
+      }
       renderPromises();
+      renderStats();
       return;
     }
 
@@ -878,6 +909,9 @@
     const pChip = e.target.closest("[data-pfilter]");
     if (pChip) {
       state.promiseFilter = pChip.dataset.pfilter;
+      if (state.promiseFilter !== "all") {
+        state.originFilter = "all";
+      }
       renderPromises();
       renderStats();
       return;
