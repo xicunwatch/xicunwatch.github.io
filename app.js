@@ -552,9 +552,8 @@
         ? `<div class="official-reply-box"><strong>🏛️ 里辦／相關單位回應：</strong>${esc(issue.officialReply)}</div>`
         : "";
 
-      const leafletAccent = group.isLeaflet ? ' style="border-left: 3px solid #d97706;"' : "";
       return `
-        <article class="card"${leafletAccent}>
+        <article class="card">
           <div class="card-top">
             <div class="card-title">${esc(issue.title)}</div>
             <span class="badge ${st.cls}">${st.text}</span>
