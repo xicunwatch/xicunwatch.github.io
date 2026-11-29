@@ -294,6 +294,83 @@
       ? `<img class="profile-avatar" src="${esc(p.avatar)}" alt="${esc(p.name)} 官方選舉公報照片" />`
       : `<div class="profile-monogram" aria-label="${esc(p.name)}"><span class="profile-monogram-char">${esc((p.name || "里")[0])}</span><span class="profile-monogram-sub">里長</span></div>`;
 
+    const es = p.electionStats;
+    const electionSectionHtml = es ? `
+      <section class="profile-section" style="border-left: 3px solid var(--red);">
+        <div class="profile-section-title">
+          <span>📊 第 15 屆官方開票 ＆ 投票異常觀察</span>
+          <a href="${esc(es.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="jump-track-btn" style="text-decoration:none;">中選會原始計票 ↗</a>
+        </div>
+
+        <div class="elec-kpi-grid">
+          <div class="elec-kpi-box warn">
+            <div class="elec-kpi-lbl">未過半險勝差距</div>
+            <div class="elec-kpi-val">${es.margin} 票</div>
+            <div class="elec-kpi-sub">佔總票數 4.45%</div>
+          </div>
+          <div class="elec-kpi-box danger">
+            <div class="elec-kpi-lbl">里長無效票（廢票）</div>
+            <div class="elec-kpi-val">${es.invalidVotes} 票</div>
+            <div class="elec-kpi-sub">${es.invalidPct}%（大於勝差！）</div>
+          </div>
+          <div class="elec-kpi-box">
+            <div class="elec-kpi-lbl">同四箱市長廢票</div>
+            <div class="elec-kpi-val">${es.sameStationsMayorInvalid.count} 票</div>
+            <div class="elec-kpi-sub">${es.sameStationsMayorInvalid.pct}%（里長為 7.2 倍）</div>
+          </div>
+        </div>
+
+        <div class="elec-cand-list">
+          ${es.candidates.map(c => `
+            <div class="elec-cand-row">
+              <div class="elec-cand-top">
+                <span><strong>${esc(c.no)}號 ${esc(c.name)}</strong> <small style="color:var(--text-light);">(${esc(c.party)})</small>${c.elected ? ' <span class="badge badge-progress" style="padding:1px 5px; font-size:0.65rem;">當選・未過半</span>' : ''}</span>
+                <span class="elec-cand-num">${c.votes.toLocaleString("zh-TW")} 票 (${c.validPct}%)</span>
+              </div>
+              <div class="promise-mini-track"><div class="promise-mini-fill ${c.elected ? "" : "muted-bar"}" style="width:${c.validPct}%"></div></div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="elec-analysis-box">
+          <strong>🔍 客觀數據重點（總投票數 ${es.totalCast.toLocaleString("zh-TW")} / 投票率 ${es.turnoutPct}%）：</strong>
+          <ul>
+            <li><strong>未過半民意基礎</strong>：當選人得票佔有效票 47.96%、佔實際領票投票人數僅 <strong>45.48%</strong>，超過半數投票里民（54.52%）並未投給當選人。</li>
+            <li><strong>無效票數大於勝敗差距</strong>：本里出現高達 <strong>${es.invalidVotes} 張無效票（${es.invalidPct}%）</strong>，比前兩名 ${es.margin} 票的差距還多出 ${es.invalidVotes - es.margin} 票，列全信義區 27 個有競爭里<strong>第 4 高</strong>（全區競爭里平均 ${es.xinyiContestedAvgInvalidPct}%）。</li>
+            <li><strong>同箱對照反差極大</strong>：同一天、同一批選民在相同 4 個投開票所投市長僅 ${es.sameStationsMayorInvalid.count} 張廢票（${es.sameStationsMayorInvalid.pct}%）、投市議員僅 ${es.sameStationsCouncilorInvalid.count} 張廢票（${es.sameStationsCouncilorInvalid.pct}%），唯獨里長選票廢票率飆升至 <strong>5.18%</strong>（其中 0750 箱達 <strong>6.87%</strong>、0747 乙區箱達 <strong>6.26%</strong>），顯見選民在選前資訊紛擾下出現高度猶豫或不願表態現象。</li>
+          </ul>
+        </div>
+
+        <div class="elec-table-wrap">
+          <table class="elec-table">
+            <thead>
+              <tr>
+                <th>票所</th>
+                <th>1號黃</th>
+                <th>2號趙</th>
+                <th>3號鄭</th>
+                <th>廢票</th>
+                <th>廢票率</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${es.stations.map(s => `
+                <tr>
+                  <td><strong>${esc(s.id)}</strong></td>
+                  <td>${s.c1}</td>
+                  <td${s.c2 > s.c3 ? ' style="font-weight:800; color:var(--primary);"' : ''}>${s.c2}</td>
+                  <td${s.c3 > s.c2 ? ' style="font-weight:800;"' : ''}>${s.c3}</td>
+                  <td${s.invalid >= 40 ? ' style="font-weight:800; color:var(--red);"' : ''}>${s.invalid}</td>
+                  <td${s.invalidPct >= 6 ? ' style="font-weight:800; color:var(--red);"' : ''}>${s.invalidPct.toFixed(2)}%</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="source-caption">📄 資料來源：${esc(es.sourceLabel)}（2026-11-28）</div>
+      </section>
+    ` : "";
+
     container.innerHTML = `
       <section class="profile-hero">
         <div class="profile-hero-top">
@@ -343,6 +420,8 @@
           </div>
         </div>
       </section>
+
+      ${electionSectionHtml}
 
       ${leafletSectionHtml}
 

@@ -1865,6 +1865,126 @@ body {
   font-size: 0.72rem;
 }
 
+/* Official Election Stats & Invalid Votes Card */
+.elec-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.elec-kpi-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 6px;
+  text-align: center;
+}
+
+.elec-kpi-box.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.elec-kpi-box.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.elec-kpi-lbl {
+  font-size: 0.66rem;
+  color: var(--text-light);
+  font-weight: 700;
+}
+
+.elec-kpi-val {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--text);
+  margin: 1px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.elec-kpi-box.danger .elec-kpi-val { color: var(--red); }
+.elec-kpi-box.warn .elec-kpi-val { color: var(--amber); }
+
+.elec-kpi-sub {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.elec-cand-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.elec-cand-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  margin-bottom: 3px;
+}
+
+.elec-cand-num {
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.promise-mini-fill.muted-bar {
+  background: #94a3b8;
+}
+
+.elec-analysis-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  line-height: 1.42;
+}
+
+.elec-analysis-box ul {
+  padding-left: 15px;
+  margin-top: 4px;
+}
+
+.elec-analysis-box li {
+  margin-bottom: 3px;
+}
+
+.elec-table-wrap {
+  overflow-x: auto;
+}
+
+.elec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.elec-table th,
+.elec-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 5px;
+  text-align: center;
+}
+
+.elec-table th {
+  background: var(--surface-soft);
+  color: var(--text-light);
+  font-weight: 800;
+}
+
 .hidden {
   display: none !important;
 }

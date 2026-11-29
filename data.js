@@ -63,7 +63,34 @@ window.XICUN_DATA = {
       { id: "3", name: "環綠隊", duty: "環境維護與社區美化" },
       { id: "4", name: "守望隊", duty: "社區巡守與治安維護" },
       { id: "5", name: "文康隊", duty: "健康、藝文、親子與旅遊活動" }
-    ]
+    ],
+    // 中選會《115年臺北市村里長選舉信義區各投開票所得票數一覽表》官方原始數據
+    electionStats: {
+      sourceLabel: "中央選舉委員會 115 年官方計票原始數據",
+      sourceUrl: "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+      eligibleVoters: 3417,
+      totalCast: 2608,
+      turnoutPct: 76.32,
+      validVotes: 2473,
+      invalidVotes: 135,
+      invalidPct: 5.18,
+      margin: 116,
+      xinyiContestedAvgInvalidPct: 3.85,
+      xinyiInvalidRank: "第 4 高（全信義區 27 個有競爭里）",
+      sameStationsMayorInvalid: { count: 19, total: 2625, pct: 0.72 },
+      sameStationsCouncilorInvalid: { count: 31, total: 2615, pct: 1.19 },
+      candidates: [
+        { no: "3", name: "鄭鴻麗", party: "中國國民黨", votes: 1186, validPct: 47.96, totalPct: 45.48, elected: true },
+        { no: "2", name: "趙行蕙", party: "中國國民黨", votes: 1070, validPct: 43.27, totalPct: 41.03, elected: false },
+        { no: "1", name: "黃鵬樺", party: "無黨籍", votes: 217, validPct: 8.77, totalPct: 8.32, elected: false }
+      ],
+      stations: [
+        { id: "0747", loc: "364巷10號（乙區管委會）", c1: 74, c2: 260, c3: 325, valid: 659, invalid: 44, total: 703, invalidPct: 6.26, turnoutPct: 77.08 },
+        { id: "0748", loc: "364巷22號", c1: 38, c2: 297, c3: 222, valid: 557, invalid: 27, total: 584, invalidPct: 4.62, turnoutPct: 73.27 },
+        { id: "0749", loc: "364巷22號", c1: 46, c2: 275, c3: 367, valid: 688, invalid: 22, total: 710, invalidPct: 3.10, turnoutPct: 79.60 },
+        { id: "0750", loc: "364巷26號", c1: 59, c2: 238, c3: 272, valid: 569, invalid: 42, total: 611, invalidPct: 6.87, turnoutPct: 74.88 }
+      ]
+    }
   },
 
   // 1. 鄭鴻麗政見完整清單（競選文宣「忠駝三區共好」4 大具體承諾 ＋ 選舉公報「5G＋志工聯盟」16 條 ＝ 共 20 條）
