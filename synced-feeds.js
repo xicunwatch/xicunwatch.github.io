@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-11-30 15:24",
+  "syncedAt": "2026-11-30 21:06",
   "feeds": [
     {
       "key": "budget",
@@ -107,30 +107,10 @@ window.XICUN_SYNCED_FEEDS = {
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
-      "rocDate": "115-10-01",
-      "date": "2026-10-01",
-      "title": "民眾進入公共場所時，應檢視是否張貼「不合格場所」告示，留意 滅火器、室內消防栓等消防安全設備位置，並確認逃生路線，注意 樓梯、走廊、通道及出口等路徑是否暢通無阻，以利火災應變及避難逃生使用。",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C716666A9C9227B1",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
       "rocDate": "115-09-19",
       "date": "2026-09-19",
       "title": "安非他命是一種強力中樞神經興奮劑，嬰兒若長期吸入含有安非他命的毒品煙霧，可能出現異常哭鬧、尖叫、難以安撫、抽搐、心跳加快及血壓升高等症狀。依托咪酯則屬於短效中樞神經抑制劑。嬰兒長期接觸後，可能發生肌肉抖動、抽搐、噁心、嘔吐、呼吸抑制、低血壓及低血糖，嚴重可能休克。嬰兒肝腎與腦部尚未發育成熟，即使沒有直接吸食毒品，只要長時間待在有人施用毒品的環境中，吸入含有毒品成分的煙霧，仍可能對身體造成嚴重傷害。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=09155D2CBCEE73F0",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-09-16",
-      "date": "2026-09-16",
-      "title": "115年地方公職人員選舉，內政部揭政治獻金「4訣竅」，牢記「注意收受期間」、「確認捐贈資格」、「把關捐贈額度」及「符合法定方式」，未滿20歲者、與政府機關有巨額採購或重大公共建設投資契約的廠商、有累積虧損尚未彌補的營利事業，以及大陸地區、香港、澳門或外國人民、法人與團體等，依法皆不得捐贈政治獻金。為預防不肖人士詐騙，匯款前務必先至監察院陽光法令主題網，認清候選人合法開立的「政治獻金專戶」（ https://sunshine.cy.gov.tw/ ）。",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=0A867ECDBBB01876",
       "isPdf": false,
       "matchedKeywords": []
     },
@@ -221,6 +201,26 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-07-09",
       "title": "慎選打工，別成了運毒幫手！打工求職謹記「六不原則」：不繳錢、不購買、不辦卡、不簽約、證件不離身、不非法工作。標榜「輕鬆高薪」、「代購賺差價」或要求幫忙「拿包裹/領錢」的工作，極可能是詐騙或運毒陷阱，應立即向警方查證。幫忙運毒即使不知情，依「毒品危害防制條例」就算沒使用毒品，幫忙保管或傳送都是犯法，也可能觸犯重罪！如覺得工作或求職內容過於怪異有疑慮，請立即向警察局反映或撥打165反詐騙諮詢專線或110查詢。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=FB8EA4F92C140831",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-06-29",
+      "date": "2026-06-29",
+      "title": "趕快加入「戀戀水綠 臺北水利」官方 LINE，掌握第一手水情資訊。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C9245DBBADC2B525",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-06-27",
+      "date": "2026-06-27",
+      "title": "為嚴懲重罰強力壓制高危害性毒品犯罪，行政院於115年6月25日公告「依托咪酯」及其類似物質為第一級毒品，並自115年6月27日起生效。依托咪酯類毒品升列第一級毒品後，刑責大幅提高，製造、運輸、販賣第一級毒品者，處死刑或無期徒刑，施用第一級毒品者，亦可處6月以上5年以下有期徒刑。由於依托咪酯類毒品絕非一般菸品，不論供給或施用均將面臨嚴厲刑事責任，提醒民眾切勿因外觀新穎或同儕慫恿而誤觸法網、危害自身健康。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=33743FB123E5848B",
       "isPdf": false,
       "matchedKeywords": []
     },
