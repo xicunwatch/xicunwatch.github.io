@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（信義區西村里官方專區）",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-11-29 23:58",
+  "syncedAt": "2026-11-30 08:46",
   "feeds": [
     {
       "key": "budget",
