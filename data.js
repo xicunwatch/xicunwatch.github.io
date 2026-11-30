@@ -107,6 +107,8 @@ window.XICUN_DATA = {
           id: "p-3z-1",
           tag: "三區協調會",
           origin: "new_promise",
+          deadline: "2027-06-25",
+          deadlineLabel: "第 1 期半年協調會",
           baselineNote: "具體時間指標：承諾「每半年召開一次」甲、乙、丙三區管委會／鄰長／住戶協調會（任期 4 年應開 8 次），並追蹤會議結論與辦理進度；首場應於 2027/06/25 前檢核。",
           title: "每半年召開三區共好協調會議：邀請甲、乙、丙三區管委會、鄰長及住戶代表討論停車管理、公共空間使用與社區規約，邀請市府或專業人員說明並追蹤進度。",
           status: "not_started"
@@ -115,6 +117,8 @@ window.XICUN_DATA = {
           id: "p-3z-2",
           tag: "幼兒園租金",
           origin: "new_promise",
+          deadline: "2027-12-25",
+          deadlineLabel: "首年租金檢視調整",
           baselineNote: "具體金額指標：承諾協助乙、丙兩區檢視現行租約、租金計算依據與分配方式並向主管機關爭取調整（文宣估算每戶每年約可增加近新臺幣 1,000 元上下收益）；重點檢核實際協商與進度。",
           title: "檢視幼兒園場地租金，保障乙、丙兩區住戶權益：檢視租約與分配方式並向主管機關爭取調整方案（估算每戶每年約增加近 1,000 元上下收益）。",
           status: "not_started"
@@ -123,6 +127,8 @@ window.XICUN_DATA = {
           id: "p-3z-3",
           tag: "大型活動回饋",
           origin: "new_promise",
+          deadline: "2026-12-31",
+          deadlineLabel: "2026/12/31 跨年首場檢核",
           baselineNote: "即刻檢核指標：針對跨年、路跑等大型活動，檢核是否事前與主辦單位協調、提早公告交管替代動線、反映噪音違停，以及是否真正爭取到「合理在地回饋」。",
           title: "改善大型活動對居民的影響，爭取在地回饋：針對跨年、路跑等活動推動事前協調、提早公告交管與替代動線，反映噪音及違停並爭取合理在地回饋。",
           status: "not_started"
@@ -323,19 +329,47 @@ window.XICUN_DATA = {
   // 新增事件時複製以下結構填入即可：
   // {
   //   id: "REC-001",
-  //   promiseId: "p-4g-1",           // 對應政見 ID（p-1g-1 ~ p-5g-3）
-  //   categoryId: "cat-4g",          // 對應 1G~5G（cat-1g ~ cat-5g）
+  //   promiseId: "p-4g-1",           // 對應政見 ID（p-3z-1 ~ p-5g-3）
+  //   categoryId: "cat-4g",          // 對應分類（cat-3zone, cat-1g ~ cat-5g）
   //   recordType: "existing",        // "new" (🆕 新增實作) | "existing" (⚠️ 延續既有/常態業務)
+  //   hoaStatus: "未接獲正式申請",    // 管委會互動事實（例如：未接獲正式場地/提案申請 | 已送件審核中 | 管委會已核准）
   //   title: "具體事件大標題",
   //   proposedDate: "2027-01-10",    // 提案 / 啟動日期（YYYY-MM-DD）
   //   completedDate: "",             // 完成日期（尚未完成留空 ""）
   //   progress: 20,                  // 進度 0 ~ 100
-  //   budget: "里鄰建設服務經費（30萬常態額度）", // 經費來源（可留空）
-  //   sourceLabel: "臺北市鄰里服務網 116Q1 經費報表", // 外部佐證名稱（可留空）
-  //   sourceUrl: "https://li.taipei/...",           // 外部佐證連結（可留空）
+  //   budget: "里鄰建設服務經費（30萬常態額度）",
+  //   sourceLabel: "臺北市鄰里服務網 116Q1 經費報表",
+  //   sourceUrl: "https://li.taipei/...",
   //   note: "具體查核說明或會議紀錄佐證"
   // }
   history: [],
+
+  // 3.5 社區送案 ＆ 外部請求追蹤（公開事實管線：管委會討論 ➔ 向廠商詢價 ➔ 取得報價 ➔ 提交里辦［啟動等候計時］ ➔ 里辦回應 ➔ 結案）
+  // 階段代碼（stage）：
+  //   1: "hoa_discuss"   (管委會內部討論)
+  //   2: "vendor_rfq"    (向廠商詢價中)
+  //   3: "vendor_quoted" (已取得廠商報價)
+  //   4: "submitted_li"  (已提交里長辦公室 — 自動啟動紅色等候天數計時器！)
+  //   5: "li_responding" (里辦回覆 / 協調中)
+  //   6: "completed"     (已結案落實)
+  // 範例結構（待有實際推進案件時直接複製填入）：
+  // {
+  //   id: "CASE-001",
+  //   zone: "乙區管委會",              // 提案單位（甲區管委會 / 乙區管委會 / 丙區管委會 / 三區聯合）
+  //   categoryId: "cat-4g",           // 對應政見領域
+  //   title: "乙區中庭監視器汰換增設評估與報價送件",
+  //   stage: "submitted_li",          // 目前所處階段
+  //   submittedToLiDate: "2027-01-15",// 正式提交里長辦公室之日期（有填且未結案即自動計時「已等待 X 天」）
+  //   quoteAmount: "NT$ 128,000（2家廠商報價單）", // 可選：報價資訊
+  //   summary: "乙區管委會已完成內部討論並取得兩家廠商報價單，正式函送西村里辦公處協助爭取市府補助預算。",
+  //   timeline: [
+  //     { date: "2027-01-03", stage: "hoa_discuss", note: "乙區管委會月會決議啟動中庭死角監視器汰換評估。" },
+  //     { date: "2027-01-08", stage: "vendor_rfq", note: "聯繫兩家監控廠商現場勘查並請款報價。" },
+  //     { date: "2027-01-12", stage: "vendor_quoted", note: "取得兩家正式報價單（最低 NT$ 128,000）。" },
+  //     { date: "2027-01-15", stage: "submitted_li", note: "檢附報價單與會勘照片正式送交西村里辦公處，待里辦回覆協助爭取預算。" }
+  //   ]
+  // }
+  externalCases: [],
 
   // 4. 獨立會議紀錄（目前 features.meetings: false；改直接同步官方「工作會報」）
   meetings: []

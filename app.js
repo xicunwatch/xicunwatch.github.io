@@ -38,16 +38,26 @@
     promiseFilter: "all",
     originFilter: "all",    // all | new | existing（篩選 全新承諾 vs 既有/常態項目）
     issueFilter: "all",
-    historyMode: "records", // records (政見實作紀錄) | feeds (官方經費＆公告同步)
+    historyMode: "cases",   // cases (社區送案管線) | records (政見實作紀錄) | feeds (官方經費＆公告同步)
     historyPromiseId: "",   // 從「政見查核」跳轉過來時鎖定的單條政見 ID
     historyCategoryId: "",  // 或鎖定的 1G~5G 分類 ID
     historySort: "desc",    // desc (新到舊) | asc (舊到新)
     historyQuery: "",
-    feedFilter: "budget",   // budget (預設先看經費公告) | meetings | bulletin | all
+    caseQuery: "",
+    feedFilter: "budget",   // budget (預設先看經費公告) | meetings | bulletin | news | all
     feedQuery: "",
     meetingQuery: "",
     issues: loadIssues()
   };
+
+  const CASE_STAGES = [
+    { key: "hoa_discuss", short: "管委討論", label: "管委會內部討論" },
+    { key: "vendor_rfq", short: "廠商詢價", label: "向廠商詢價中" },
+    { key: "vendor_quoted", short: "取得報價", label: "已取得廠商報價" },
+    { key: "submitted_li", short: "送交里辦", label: "已提交里長辦公室" },
+    { key: "li_responding", short: "里辦回覆", label: "里辦回覆 / 協調中" },
+    { key: "completed", short: "已結案", label: "已結案落實" }
+  ];
 
   const ORIGIN_META = {
     new_promise: { label: "🆕 全新承諾", cls: "origin-new", isExisting: false },
@@ -155,24 +165,52 @@
   // Render Compact Top Dashboard:
   // 完成/總量 + 整體百分比進度條 + 5G各自百分比 + 距下任倒數天數
   // ==========================================
-  function calcDaysUntilTermEnd() {
-    const endStr = (DATA.config && DATA.config.termEndDate) || "2030-12-25";
+  function calcDaysDiff(targetDateStr) {
+    if (!targetDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(targetDateStr)) return null;
     const now = new Date();
     const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    const [y, m, d] = endStr.split("-").map(Number);
-    const endUtc = Date.UTC(y, m - 1, d);
-    return Math.max(0, Math.ceil((endUtc - todayUtc) / 86400000));
+    const [y, m, d] = targetDateStr.split("-").map(Number);
+    const targetUtc = Date.UTC(y, m - 1, d);
+    return Math.ceil((targetUtc - todayUtc) / 86400000);
+  }
+
+  function calcDaysUntilTermEnd() {
+    const endStr = (DATA.config && DATA.config.termEndDate) || "2030-12-25";
+    return Math.max(0, calcDaysDiff(endStr) || 0);
+  }
+
+  function getTermDayInfo() {
+    const startStr = (DATA.config && DATA.config.termStartDate) || "2026-12-25";
+    const diffToStart = calcDaysDiff(startStr);
+    if (diffToStart !== null && diffToStart > 0) {
+      return { started: false, daysUntilStart: diffToStart, daysInOffice: 0 };
+    }
+    const daysInOffice = diffToStart !== null ? Math.abs(diffToStart) + 1 : 0;
+    return { started: true, daysUntilStart: 0, daysInOffice };
   }
 
   function renderStats() {
     const allItems = DATA.promises.flatMap(g => g.items);
     const total = allItems.length;
-    const itemStats = allItems.map(i => getPromiseItemStats(i));
-    const done = itemStats.filter(s => s.isDone).length;
-    const overallPct = total ? Math.round(itemStats.reduce((sum, s) => sum + s.pct, 0) / total) : 0;
+    const itemPairs = allItems.map(i => ({ item: i, stat: getPromiseItemStats(i) }));
+    const done = itemPairs.filter(p => p.stat.isDone).length;
+    const overallPct = total ? Math.round(itemPairs.reduce((sum, p) => sum + p.stat.pct, 0) / total) : 0;
+
+    // 含金量分帳：全新承諾 vs 既有常態
+    const newPairs = itemPairs.filter(p => p.item.origin === "new_promise");
+    const oldPairs = itemPairs.filter(p => p.item.origin !== "new_promise");
+    const newDone = newPairs.filter(p => p.stat.isDone).length;
+    const newPct = newPairs.length ? Math.round(newPairs.reduce((s, p) => s + p.stat.pct, 0) / newPairs.length) : 0;
+    const oldDone = oldPairs.filter(p => p.stat.isDone).length;
+    const oldPct = oldPairs.length ? Math.round(oldPairs.reduce((s, p) => s + p.stat.pct, 0) / oldPairs.length) : 0;
+
     const daysLeft = calcDaysUntilTermEnd();
+    const termInfo = getTermDayInfo();
     const startDisplay = ((DATA.config && DATA.config.termStartDate) || "2026-12-25").replace(/-/g, "/");
     const endDisplay = ((DATA.config && DATA.config.termEndDate) || "2030-12-25").replace(/-/g, "/");
+    const termLine = termInfo.started
+      ? `已就職第 ${termInfo.daysInOffice} 天 · 下任 ${endDisplay}`
+      : `距就職 ${termInfo.daysUntilStart} 天 (${startDisplay}–${endDisplay})`;
 
     // 五大政見（1G ~ 5G）各自百分比（依底下實作進度自動計算）
     const FIVE_G_LABELS = {
@@ -210,11 +248,15 @@
           </div>
           <div class="dash-countdown-wrap">
             <div class="dash-countdown">距下任還剩 <strong>${daysLeft.toLocaleString("zh-TW")}</strong> 天</div>
-            <div class="dash-term-dates">上任 ${esc(startDisplay)} · 下任 ${esc(endDisplay)}</div>
+            <div class="dash-term-dates">${esc(termLine)}</div>
           </div>
         </div>
         <div class="dash-bar-track" aria-label="總政見完成進度 ${overallPct}%">
           <div class="dash-bar-fill" style="width:${overallPct}%"></div>
+        </div>
+        <div class="dash-split-row">
+          <span class="dash-split-item dash-split-new">🆕 全新承諾 <strong>${newDone}/${newPairs.length} (${newPct}%)</strong></span>
+          <span class="dash-split-item dash-split-old">⚠️ 既有常態 <strong>${oldDone}/${oldPairs.length} (${oldPct}%)</strong></span>
         </div>
         <div class="dash-5g-grid">${fiveGHtml}</div>
       `;
@@ -466,8 +508,9 @@
       originRowEl.innerHTML = `
         <button class="mini-pill-btn ${state.originFilter === "all" && state.promiseFilter === "all" ? "active" : ""}" data-ofilter="all">全部 (${allItems.length})</button>
         ${leafletGroup ? `<button class="mini-pill-btn ${state.promiseFilter === leafletGroup.id ? "active" : ""}" data-pfilter="${esc(leafletGroup.id)}">🔥 三區共好 (${leafletCount})</button>` : ""}
-        <button class="mini-pill-btn ${state.originFilter === "new" ? "active" : ""}" data-ofilter="new">🆕 全新承諾 (${newCount})</button>
-        <button class="mini-pill-btn ${state.originFilter === "existing" ? "active" : ""}" data-ofilter="existing">⚠️ 既有/常態 (${existingCount})</button>
+        <button class="mini-pill-btn ${state.originFilter === "new" ? "active" : ""}" data-ofilter="new">🆕 全新 (${newCount})</button>
+        <button class="mini-pill-btn ${state.originFilter === "existing" ? "active" : ""}" data-ofilter="existing">⚠️ 既有 (${existingCount})</button>
+        <button class="report-copy-btn" id="copyReportBtn" title="複製客觀進度月報文字供群組分享">📤 複製戰報</button>
       `;
     }
 
@@ -516,6 +559,27 @@
           </div>
         ` : "";
 
+        // 死線檢核 / 就職後閒置天數紅燈
+        let deadlineHtml = "";
+        if (!info.isDone) {
+          if (item.deadline) {
+            const dDiff = calcDaysDiff(item.deadline);
+            if (dDiff !== null) {
+              const dlText = item.deadlineLabel || item.deadline;
+              if (dDiff < 0) {
+                deadlineHtml = `<div><span class="deadline-pill deadline-overdue">🚨 ${esc(dlText)} 已逾期 ${Math.abs(dDiff)} 天未見落實紀錄</span></div>`;
+              } else {
+                deadlineHtml = `<div><span class="deadline-pill deadline-upcoming">⏰ ${esc(dlText)}（剩 ${dDiff} 天）</span></div>`;
+              }
+            }
+          } else {
+            const termInfo = getTermDayInfo();
+            if (termInfo.started && termInfo.daysInOffice >= 30 && info.count === 0) {
+              deadlineHtml = `<div><span class="deadline-pill deadline-overdue">⏳ 已就職 ${termInfo.daysInOffice} 天・尚無公開進度</span></div>`;
+            }
+          }
+        }
+
         return `
           <div class="promise-item">
             <div class="promise-item-head">
@@ -525,6 +589,7 @@
               </div>
               <span class="badge ${st.cls}">${st.text}</span>
             </div>
+            ${deadlineHtml}
             ${baselineHtml}
             <div class="promise-item-footer">
               <div class="promise-mini-bar-wrap">
@@ -654,12 +719,87 @@
   }
 
   // ==========================================
-  // TAB 2: History (政見實作紀錄 ⇄ 官方經費＆公告同步)
+  // TAB 2: History (社區送案管線 ⇄ 政見實作紀錄 ⇄ 官方經費＆公告同步)
   // ==========================================
+  function renderExternalCases() {
+    const listEl = document.getElementById("caseList");
+    if (!listEl) return;
+    const cases = Array.isArray(DATA.externalCases) ? DATA.externalCases : [];
+    const q = state.caseQuery.trim().toLowerCase();
+
+    if (cases.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <strong>尚無社區送案紀錄（0 件）</strong><br/>
+          <span style="font-size:0.78rem;">此區專門追蹤「各區管委會內部討論 ➔ 向廠商詢價 ➔ 取得報價 ➔ 正式提交里長辦公室」的公開推進事實。<br/>一旦案件進入「已提交里長辦公室」，系統將自動啟動紅色等候天數計時器，公開檢視里辦處理進度。</span>
+        </div>
+      `;
+      return;
+    }
+
+    const filtered = cases.filter(c => {
+      if (!q) return true;
+      const hay = (c.title + " " + c.zone + " " + (c.summary || "") + " " + (c.quoteAmount || "")).toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">找不到符合條件的社區送案紀錄。</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(c => {
+      const stageIdx = Math.max(0, CASE_STAGES.findIndex(s => s.key === c.stage));
+      const isSubmittedToLi = c.stage === "submitted_li";
+      const isDone = c.stage === "completed";
+      const waitDays = (!isDone && c.submittedToLiDate) ? calcElapsedDays(c.submittedToLiDate) : null;
+
+      let ballHtml = `<span class="ball-badge ball-hoa">社區推進中</span>`;
+      if (isDone) {
+        ballHtml = `<span class="ball-badge ball-done">✅ 已結案落實</span>`;
+      } else if (isSubmittedToLi || c.stage === "li_responding") {
+        const waitTxt = waitDays !== null ? `・已等候 ${waitDays} 天` : "";
+        ballHtml = `<span class="ball-badge ball-li">🔥 球在里長辦公室${waitTxt}</span>`;
+      }
+
+      const stepsHtml = CASE_STAGES.map((st, idx) => {
+        let cls = "";
+        if (isDone) cls = "done-step";
+        else if (idx < stageIdx) cls = "passed";
+        else if (idx === stageIdx) cls = (st.key === "submitted_li" ? "current-li" : "current");
+        return `<div class="pipe-step ${cls}">${esc(st.short)}</div>`;
+      }).join("");
+
+      const tlHtml = (c.timeline || []).map(t => `
+        <div class="case-tl-row">
+          <span class="case-tl-date">${esc(t.date)}</span>${esc(t.note)}
+        </div>
+      `).join("");
+
+      const cardCls = isDone ? "case-done" : ((isSubmittedToLi || c.stage === "li_responding") ? "ball-on-li" : "");
+      return `
+        <article class="case-card ${cardCls}">
+          <div class="record-top-row">
+            <span class="promise-tag-pill" style="margin-right:0;">${esc(c.zone || "社區")}</span>
+            ${ballHtml}
+          </div>
+          <div class="record-title">${esc(c.title)}</div>
+          ${c.quoteAmount ? `<div class="record-meta-tags"><span class="record-budget-tag">📄 報價資訊：${esc(c.quoteAmount)}</span></div>` : ""}
+          <div class="pipeline-steps">${stepsHtml}</div>
+          ${c.summary ? `<div class="record-note">${esc(c.summary)}</div>` : ""}
+          ${tlHtml ? `<div class="case-timeline">${tlHtml}</div>` : ""}
+        </article>
+      `;
+    }).join("");
+  }
+
   function renderHistory() {
     const synced = window.XICUN_SYNCED_FEEDS || { items: [], feeds: [], syncedAt: "尚未同步" };
+    const cases = Array.isArray(DATA.externalCases) ? DATA.externalCases : [];
+    const caseCountEl = document.getElementById("caseCountTag");
     const recCountEl = document.getElementById("recCountTag");
     const feedCountEl = document.getElementById("feedCountTag");
+    if (caseCountEl) caseCountEl.textContent = `(${cases.length})`;
     if (recCountEl) recCountEl.textContent = `(${DATA.history.length})`;
     if (feedCountEl) feedCountEl.textContent = `(${(synced.items || []).length})`;
 
@@ -667,11 +807,14 @@
       btn.classList.toggle("active", btn.dataset.hmode === state.historyMode);
     });
 
+    const casesWrap = document.getElementById("historyCasesWrap");
     const recWrap = document.getElementById("historyRecordsWrap");
     const feedWrap = document.getElementById("historyFeedsWrap");
+    if (casesWrap) casesWrap.classList.toggle("hidden", state.historyMode !== "cases");
     if (recWrap) recWrap.classList.toggle("hidden", state.historyMode !== "records");
     if (feedWrap) feedWrap.classList.toggle("hidden", state.historyMode !== "feeds");
 
+    renderExternalCases();
     renderOfficialFeeds();
 
     const sortBtn = document.getElementById("historySortBtn");
@@ -753,7 +896,10 @@
             <span class="record-pct ${pctCls}">${pct}%</span>
           </div>
           <div class="record-title">${esc(r.title)}</div>
-          ${r.budget ? `<div class="record-meta-tags"><span class="record-budget-tag">💰 經費來源：${esc(r.budget)}</span></div>` : ""}
+          ${(r.budget || r.hoaStatus) ? `<div class="record-meta-tags">
+            ${r.budget ? `<span class="record-budget-tag">💰 經費：${esc(r.budget)}</span>` : ""}
+            ${r.hoaStatus ? `<span class="promise-tag-pill" style="margin-right:0;">🏛️ 管委會：${esc(r.hoaStatus)}</span>` : ""}
+          </div>` : ""}
           <div class="record-dates">
             <div class="record-date-box">
               <div class="record-date-lbl">提案日期</div>
@@ -796,13 +942,15 @@
       all: synced.items.length,
       budget: synced.items.filter(x => x.feed === "budget").length,
       meetings: synced.items.filter(x => x.feed === "meetings").length,
-      bulletin: synced.items.filter(x => x.feed === "bulletin").length
+      bulletin: synced.items.filter(x => x.feed === "bulletin").length,
+      news: synced.items.filter(x => x.feed === "news").length
     };
 
     const feedTabs = [
-      { id: "budget", label: `💰 經費公告 (${counts.budget})` },
-      { id: "meetings", label: `📑 工作會報 (${counts.meetings})` },
-      { id: "bulletin", label: `📢 里公布欄 (${counts.bulletin})` },
+      { id: "budget", label: `💰 經費 (${counts.budget})` },
+      { id: "meetings", label: `📑 會報 (${counts.meetings})` },
+      { id: "bulletin", label: `📢 公布欄 (${counts.bulletin})` },
+      ...(counts.news > 0 ? [{ id: "news", label: `📰 新聞 (${counts.news})` }] : []),
       { id: "all", label: `全部 (${counts.all})` }
     ];
 
@@ -813,7 +961,7 @@
     const q = state.feedQuery.trim().toLowerCase();
     const filtered = synced.items.filter(it => {
       const matchType = state.feedFilter === "all" || it.feed === state.feedFilter;
-      const matchQ = !q || (String(it.title || "") + String(it.date || "") + String(it.rocDate || "")).toLowerCase().includes(q);
+      const matchQ = !q || (String(it.title || "") + String(it.date || "") + String(it.rocDate || "") + (it.matchedKeywords || []).join(" ")).toLowerCase().includes(q);
       return matchType && matchQ;
     });
 
@@ -825,11 +973,12 @@
     listEl.innerHTML = filtered.map(it => {
       const typeCls = it.feed === "budget" ? "feed-budget" : (it.feed === "meetings" ? "feed-meetings" : "feed-bulletin");
       const badgeCls = it.feed === "budget" ? "origin-existing" : "origin-new";
-      const fileTag = it.isPdf ? "📄 PDF 官方原檔" : "🌐 官方公告頁";
+      const fileTag = it.isPdf ? "📄 PDF 官方原檔" : (it.feed === "news" ? "📰 公開新聞報導" : "🌐 官方公告頁");
+      const kwHtml = (it.matchedKeywords || []).slice(0, 3).map(k => `<span class="kw-pill">#${esc(k)}</span>`).join("");
       return `
         <a class="feed-card ${typeCls}" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">
           <div class="feed-card-top">
-            <span class="origin-badge ${badgeCls}">${esc(it.feedLabel)}</span>
+            <div><span class="origin-badge ${badgeCls}">${esc(it.feedLabel)}</span>${kwHtml}</div>
             <span class="feed-date">${esc(it.date || it.rocDate)} ${it.rocDate ? `(民國${esc(it.rocDate)})` : ""}</span>
           </div>
           <div class="feed-title">${esc(it.title)}</div>
@@ -972,6 +1121,11 @@
       return;
     }
 
+    if (e.target.id === "copyReportBtn") {
+      copyObjectiveReport();
+      return;
+    }
+
     if (e.target.id === "clearHistoryFilterBtn") {
       state.historyPromiseId = "";
       renderHistory();
@@ -1053,7 +1207,55 @@
     }
   });
 
+  function copyObjectiveReport() {
+    const allItems = DATA.promises.flatMap(g => g.items);
+    const pairs = allItems.map(i => ({ item: i, stat: getPromiseItemStats(i) }));
+    const totalDone = pairs.filter(p => p.stat.isDone).length;
+    const totalPct = allItems.length ? Math.round(pairs.reduce((s, p) => s + p.stat.pct, 0) / allItems.length) : 0;
+    const newPairs = pairs.filter(p => p.item.origin === "new_promise");
+    const oldPairs = pairs.filter(p => p.item.origin !== "new_promise");
+    const newDone = newPairs.filter(p => p.stat.isDone).length;
+    const oldDone = oldPairs.filter(p => p.stat.isDone).length;
+
+    const termInfo = getTermDayInfo();
+    const daysLeft = calcDaysUntilTermEnd();
+    const termTitle = termInfo.started
+      ? `已就職第 ${termInfo.daysInOffice} 天｜距下任倒數 ${daysLeft.toLocaleString("zh-TW")} 天`
+      : `距 12/25 就職倒數 ${termInfo.daysUntilStart} 天｜距下任 ${daysLeft.toLocaleString("zh-TW")} 天`;
+
+    const cases = Array.isArray(DATA.externalCases) ? DATA.externalCases : [];
+    const onLiCases = cases.filter(c => c.stage === "submitted_li" || c.stage === "li_responding").length;
+    const caseLine = cases.length > 0
+      ? `\n📮 社區送案追蹤：共 ${cases.length} 件（其中 ${onLiCases} 件已送交里辦待回覆）`
+      : "";
+
+    const text = [
+      `【西村里第 15 屆里長政見公開查核】`,
+      `📅 ${termTitle}`,
+      `📊 總政見達成：${totalDone} / ${allItems.length}（${totalPct}%）`,
+      `・🆕 全新承諾：${newDone} / ${newPairs.length}`,
+      `・⚠️ 既有常態：${oldDone} / ${oldPairs.length}${caseLine}`,
+      `🔗 完整 20 項政見與北市府經費同步查核：https://xicunwatch.github.io/`
+    ].join("\n");
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast("✅ 已複製本期客觀戰報，可直接貼至群組"))
+        .catch(() => showToast("複製失敗，請手動截圖分享"));
+    } else {
+      showToast("瀏覽器不支援自動複製，請直接分享網址");
+    }
+  }
+
   // Search Inputs
+  const caseSearchEl = document.getElementById("caseSearch");
+  if (caseSearchEl) {
+    caseSearchEl.addEventListener("input", e => {
+      state.caseQuery = e.target.value;
+      renderExternalCases();
+    });
+  }
+
   document.getElementById("historySearch").addEventListener("input", e => {
     state.historyQuery = e.target.value;
     renderHistory();

@@ -1985,6 +1985,198 @@ body {
   font-weight: 800;
 }
 
+/* Split Accountability Micro-bar (全新承諾 vs 既有常態分帳) */
+.dash-split-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  color: #cbd5e1;
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-split-item strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.dash-split-new strong { color: #60a5fa; }
+.dash-split-old strong { color: #fbbf24; }
+
+/* Deadline & Overdue Alert Pill */
+.deadline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.deadline-upcoming {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.deadline-overdue {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+/* Copy Objective Report Button */
+.report-copy-btn {
+  margin-left: auto;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-bg);
+  color: var(--primary-dark);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.report-copy-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* 3-Column Subtab Bar inside History */
+.subtab-bar.subtab-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* External Case Pipeline (管委會討論 → 詢價 → 報價 → 提交里辦計時 → 回覆 → 結案) */
+.case-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 9px;
+  padding: 9px 11px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.case-card.ball-on-li {
+  border-left-color: var(--red);
+  border-color: #fecaca;
+}
+
+.case-card.case-done {
+  border-left-color: var(--green);
+}
+
+.ball-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ball-li {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.ball-hoa {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.ball-done {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.pipeline-steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  margin: 7px 0;
+}
+
+.pipe-step {
+  text-align: center;
+  padding: 3px 2px;
+  border-radius: 5px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  background: var(--gray-bg);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  line-height: 1.2;
+}
+
+.pipe-step.passed {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+.pipe-step.current {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1e3a8a;
+}
+
+.pipe-step.current-li {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #991b1b;
+}
+
+.pipe-step.done-step {
+  background: #059669;
+  color: #ffffff;
+  border-color: #047857;
+}
+
+.case-timeline {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-tl-row {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+
+.case-tl-date {
+  font-weight: 800;
+  color: var(--primary);
+  margin-right: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kw-pill {
+  display: inline-block;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
 .hidden {
   display: none !important;
 }

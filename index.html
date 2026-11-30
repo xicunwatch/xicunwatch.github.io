@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="description" content="台北市信義區西村里第15屆里長（鄭鴻麗）20項政見公開查核平台：完整收錄選舉公報5G政見、忠駝三區共好四大承諾、既有方案基準線標記、開票與無效票數據分析，並每日自動同步臺北市政府西村里經費公告與里鄰工作會報。" />
   <title>台北市信義區西村里・里長監督網</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261130b" />
 </head>
 <body>
   <div class="app-shell">
@@ -29,15 +29,24 @@
         <div class="card-list" id="promiseList"></div>
       </section>
 
-      <!-- TAB 2: 過往紀錄（政見實作紀錄 ⇄ 官方經費＆外部公告即時同步） -->
+      <!-- TAB 2: 過往紀錄（社區送案追蹤 ⇄ 政見實作紀錄 ⇄ 官方經費＆公告同步） -->
       <section class="tab-panel" id="panel-history">
-        <div class="subtab-bar" id="historySubtabBar">
-          <button class="subtab-btn active" data-hmode="records">📌 政見實作紀錄 <span id="recCountTag">(0)</span></button>
-          <button class="subtab-btn" data-hmode="feeds">🏛️ 官方經費＆公告 <span id="feedCountTag">(0)</span></button>
+        <div class="subtab-bar subtab-3" id="historySubtabBar">
+          <button class="subtab-btn active" data-hmode="cases">📮 社區送案 <span id="caseCountTag">(0)</span></button>
+          <button class="subtab-btn" data-hmode="records">📌 政見實作 <span id="recCountTag">(0)</span></button>
+          <button class="subtab-btn" data-hmode="feeds">🏛️ 官方經費 <span id="feedCountTag">(0)</span></button>
+        </div>
+
+        <!-- Mode 0: 社區送案 ＆ 外部請求追蹤（管委會討論→詢價→報價→提交里辦計時） -->
+        <div id="historyCasesWrap">
+          <div class="history-toolbar">
+            <input type="text" id="caseSearch" class="compact-search" placeholder="搜尋送案標題、區域、廠商報價..." />
+          </div>
+          <div class="timeline-list" id="caseList"></div>
         </div>
 
         <!-- Mode A: 政見實作紀錄 -->
-        <div id="historyRecordsWrap">
+        <div id="historyRecordsWrap" class="hidden">
           <div class="history-toolbar">
             <input type="text" id="historySearch" class="compact-search" placeholder="搜尋實作紀錄標題、經費、備註..." />
             <button class="sort-btn" id="historySortBtn" title="切換時間排序">↓ 新到舊</button>
@@ -51,7 +60,7 @@
           <div class="sync-meta-bar" id="syncMetaBar"></div>
           <div class="chip-row" id="feedFilterChips"></div>
           <div class="history-toolbar">
-            <input type="text" id="feedSearch" class="compact-search" placeholder="搜尋經費報表、收支結算、工作會報、公告..." />
+            <input type="text" id="feedSearch" class="compact-search" placeholder="搜尋經費報表、收支結算、工作會報、新聞..." />
           </div>
           <div class="timeline-list" id="feedList"></div>
         </div>
@@ -220,8 +229,8 @@
   <!-- Toast Notification -->
   <div class="toast hidden" id="toast"></div>
 
-  <script src="synced-feeds.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="synced-feeds.js?v=20261130b"></script>
+  <script src="data.js?v=20261130b"></script>
+  <script src="app.js?v=20261130b"></script>
 </body>
 </html>
