@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-01 16:20",
+  "syncedAt": "2026-12-01 21:58",
   "feeds": [
     {
       "key": "budget",
@@ -40,7 +40,7 @@ window.XICUN_SYNCED_FEEDS = {
       "rocDate": "",
       "date": "2026-11-29",
       "title": "台北市里長當選人名單與得票數總整理 - 自由時報",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5nd0lxT1pnVnlscDk0MFZQQktDdjhrbl84cExZWWp3d3VwVEVSVG8tMHktU3lQX3liZkQ1cVg5dGZCT2I0N3Q0SUYzMUJJcTI4VWREWXl0eUJBUlVod3htSFZTSDFNNHpIUnd5MC1aRdIBb0FVX3lxTE5nd0lxT1pnVnlscDk0MFZQQktDdjhrbl84cExZWWp3d3VwVEVSVG8tMHktU3lQX3liZkQ1cVg5dGZCT2I0N3Q0SUYzMUJJcTI4VWREWXl0eUJBUlVod3htSFZTSDFNNHpIUnd5MC1aRQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Yd0RMRm5sRWFnU1lWQWFKbktHZUFMaS1RUEZtcWNaMWlxeEF2bHlfeFlkVWhPTmRKTmd4QTRVcDZObG5QV1NPTkxTdUxVRmtUYjBhZzVxTk9UUVR2Ql93XzA1bnJJQTZwbXfSAW9BVV95cUxOZ3dJcU9aZ1Z5bHA5NDBWUEJLQ3Y4a25fOHBMWVlqd3d1cFRFUlRvLTB5LVN5UF95YmZENXFYOXRmQk9iNDd0NElGMzFCSXEyOFVkRFl5dHlCQVJVaHd4bUhWU0gxTTR6SFJ3eTAtWkU?oc=5",
       "isPdf": false,
       "matchedKeywords": []
     },
