@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-04 03:48",
+  "syncedAt": "2026-12-04 10:04",
   "feeds": [
     {
       "key": "budget",
@@ -15,9 +15,8 @@ window.XICUN_SYNCED_FEEDS = {
       "key": "bulletin",
       "label": "里公布欄",
       "url": "https://li.taipei/News.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C",
-      "count": 0,
-      "ok": false,
-      "error": "<urlopen error [Errno 101] Network is unreachable>"
+      "count": 15,
+      "ok": true
     },
     {
       "key": "meetings",
@@ -42,6 +41,66 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-11-29",
       "title": "台北市里長當選人名單與得票數總整理 - 自由時報",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Yd0RMRm5sRWFnU1lWQWFKbktHZUFMaS1RUEZtcWNaMWlxeEF2bHlfeFlkVWhPTmRKTmd4QTRVcDZObG5QV1NPTkxTdUxVRmtUYjBhZzVxTk9UUVR2Ql93XzA1bnJJQTZwbXfSAW9BVV95cUxOZ3dJcU9aZ1Z5bHA5NDBWUEJLQ3Y4a25fOHBMWVlqd3d1cFRFUlRvLTB5LVN5UF95YmZENXFYOXRmQk9iNDd0NElGMzFCSXEyOFVkRFl5dHlCQVJVaHd4bUhWU0gxTTR6SFJ3eTAtWkU?oc=5",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-11-19",
+      "date": "2026-11-19",
+      "title": "免費毒品危害防制諮詢專線：0800-770885（0800-請您幫幫我）。《辨別新興毒品五招》新興毒品常以零食、飲料或菸彈偽裝，辨識時可留意以下重點：①拆封重包裝：包裝有二次封口或破損痕跡。②特殊造型仿名牌：外包裝仿冒知名零食、飲料或潮牌圖案。③無清楚標示：無清楚標示食品內容：缺乏成分表、製造廠商及檢驗標示。④標榜神奇功效：宣稱快速提神、減肥、舒壓或迷幻效果。⑤ 來路不明菸品菸油：尤其是電子煙彈、煙油或不明粉末與膠囊。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=F6FBD7B9F65E4D92",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-11-18",
+      "date": "2026-11-18",
+      "title": "116年臺北市信義區參與式預算提案說明會暨住民大會開跑！115年12月1日起開放報名，每場次40人，線上報名掃描海報報名 QR-code，電話報名(02) 2723-9777分機 705 張先生。活動時間115年12月19日（六）下午14時至17時假臺北市信義區行政中心1301會議室（臺北市信義區福德街86號13樓）辦理。凡年滿18歲，且設籍 、就學、就業或居住於臺北市信義區的市民朋友，都可以提案（擇一符合即可），歡迎市民朋友們踴躍報名參加，一同討論信義區的未來！",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=328B6EA669222F4C",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-10-15",
+      "date": "2026-10-15",
+      "title": "毒品防制除強化源頭管制及犯罪查緝外，亦同步精進戒癮處遇及再犯預防機制。毒品問題涉及犯罪、公共衛生、家庭及社會等多重面向，從預防、查緝到戒癮治療及社會復歸，均需要不同專業與資源持續長期投入，深化「以人為中心」之毒品施用者減害與復歸策略，推動社區毒品施用者的戒癮治療與多元處遇工作，協助成癮者順利戒毒並重返社會，打造從「前端預防」、「個別化處遇」到「復元重建」無縫接軌體系，促進毒品施用者穩定復歸與重返社會。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C3AAD39755CC83E8",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-10-14",
+      "date": "2026-10-14",
+      "title": "戀戀水綠 臺北水利 好友募集中! 訂閱水情警報器 地方水情即時通知~",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=CCC6C87FF14A776E",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-10-12",
+      "date": "2026-10-12",
+      "title": "拒絕所有菸品，大家一起來！別被加味菸品騙了，菸草公司行銷伎倆：①加味菸品，弱化危害意識。②魅惑行銷，營造流行歡樂與「大家都在抽」的假象。③欺騙包裝，搭配卡通或可愛圖案與亮麗包裝，讓人愛不釋手。衛福部呼籲青少年勇於拒菸，任何形式的菸草及尼古丁產品都有害健康，家長多留意孩子是否有不明的裝置、不明的氣味、不明的花費或驟變的行為，及早發現、適時關懷，並善用免費戒菸專線0800-636363，共同營造一個無菸、友善的學習環境。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=25E6AAFA98D7BB2B",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-09-19",
+      "date": "2026-09-19",
+      "title": "安非他命是一種強力中樞神經興奮劑，嬰兒若長期吸入含有安非他命的毒品煙霧，可能出現異常哭鬧、尖叫、難以安撫、抽搐、心跳加快及血壓升高等症狀。依托咪酯則屬於短效中樞神經抑制劑。嬰兒長期接觸後，可能發生肌肉抖動、抽搐、噁心、嘔吐、呼吸抑制、低血壓及低血糖，嚴重可能休克。嬰兒肝腎與腦部尚未發育成熟，即使沒有直接吸食毒品，只要長時間待在有人施用毒品的環境中，吸入含有毒品成分的煙霧，仍可能對身體造成嚴重傷害。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=09155D2CBCEE73F0",
       "isPdf": false,
       "matchedKeywords": []
     },
@@ -73,6 +132,96 @@ window.XICUN_SYNCED_FEEDS = {
       "title": "西村里115年上半年度辦理情形公告表",
       "url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L3JlbGZpbGUvMTQwNjkvOTcwMDQ5OS8yMGMyMjk4Yi1kYTljLTRlNjUtYjE1Yy05YzM3M2EwNzI0MmMucGRm&n=MDEt6KW%2f5p2R6YeMMTE15bm05LiK5Y2K5bm05bqm6L6m55CG5oOF5b2i5YWs5ZGK6KGoLnBkZg%3d%3d&icon=.pdf",
       "isPdf": true,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-08-26",
+      "date": "2026-08-26",
+      "title": "為感謝國軍官兵保家衛國之辛勞，彰顯役男服役榮譽感，臺北市政府推出 115年「國軍守護．榮耀同行」敬軍活動，自 115 年9月1日至12月31日，整合場館、活動及交通等多元優惠措施，期透過公私協力共同營造尊崇國軍、敬軍愛軍之友善氛圍。國軍官兵持本人軍人服務證（替代役役男身分證），眷屬持軍人眷補證，均可攜帶親友人數依各場館及活動提供優惠人數為準）。活動詳情請至115年「國軍守護．榮耀同行」敬軍活動官網查詢 https://military-appreciation.docms.gov.taipei/appreciation",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=EFA53A783F6E4C0A",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-08-25",
+      "date": "2026-08-25",
+      "title": "為向守護國家安全的國軍官兵，以及投入民防、救災與公共服務的替代役役男，表達臺北的尊重與謝意。臺北市政府自115年9月1日至12月31日推出115年「國軍守護．榮耀同行」敬軍活動，整合場館、活動及交通等多元優惠措施，期透過公私協力共同營造尊崇國軍、敬軍愛軍之友善氛圍。適用對象為國軍官兵、替代役役男及眷屬。活動詳情請至115年「國軍守護．榮耀同行」敬軍活動官網查詢 https://military-appreciation.docms.gov.taipei/appreciation",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=6384EE91551C7BA0",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-08-11",
+      "date": "2026-08-11",
+      "title": "青春無毒，才是真酷！毒品來源有網路交友APP、社群平台、校園周邊，朋友引誘。毒品沒有毒性輕重的區別，都會傷害使用者的身心健康。每個生命都是珍貴的，但總會面臨各種壓力與誘惑，做正確的決定，千萬不要踏出錯誤的第一步。家庭關懷多一分，毒品危害少一分，除了自己避免毒害外，也應適時伸出友誼之手關懷協助周遭親友遠離毒品。守護孩子的未來，從認真的傾聽開始，多聊聊、多留意、多陪伴，守護自己與家人避免為毒所害。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=AA8499BD7D48A0CE",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-08-07",
+      "date": "2026-08-07",
+      "title": "『強化社會安全網－急難紓困方案』—凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具申請書、戶籍資料影本及與急難事實之相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽(02)2723-9777分機408臺北市信義區公所社會課許小姐。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=757F707E2F0F95D0",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-08-03",
+      "date": "2026-08-03",
+      "title": "『強化社會安全網－急難紓困方案』凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽臺北市信義區公所社會課 (02) 2723-9777分機408 許小姐。臺北市信義區公所關心您！",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=93BF8AAE1E78A2BA",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-07-09",
+      "date": "2026-07-09",
+      "title": "慎選打工，別成了運毒幫手！打工求職謹記「六不原則」：不繳錢、不購買、不辦卡、不簽約、證件不離身、不非法工作。標榜「輕鬆高薪」、「代購賺差價」或要求幫忙「拿包裹/領錢」的工作，極可能是詐騙或運毒陷阱，應立即向警方查證。幫忙運毒即使不知情，依「毒品危害防制條例」就算沒使用毒品，幫忙保管或傳送都是犯法，也可能觸犯重罪！如覺得工作或求職內容過於怪異有疑慮，請立即向警察局反映或撥打165反詐騙諮詢專線或110查詢。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=FB8EA4F92C140831",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-06-29",
+      "date": "2026-06-29",
+      "title": "趕快加入「戀戀水綠 臺北水利」官方 LINE，掌握第一手水情資訊。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C9245DBBADC2B525",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-06-27",
+      "date": "2026-06-27",
+      "title": "為嚴懲重罰強力壓制高危害性毒品犯罪，行政院於115年6月25日公告「依托咪酯」及其類似物質為第一級毒品，並自115年6月27日起生效。依托咪酯類毒品升列第一級毒品後，刑責大幅提高，製造、運輸、販賣第一級毒品者，處死刑或無期徒刑，施用第一級毒品者，亦可處6月以上5年以下有期徒刑。由於依托咪酯類毒品絕非一般菸品，不論供給或施用均將面臨嚴厲刑事責任，提醒民眾切勿因外觀新穎或同儕慫恿而誤觸法網、危害自身健康。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=33743FB123E5848B",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-05-20",
+      "date": "2026-05-20",
+      "title": "施用毒品後駕車（俗稱毒駕）是道路上的隱形殺手，嚴重危害民眾生命、身體及財產安全。為防制毒駕危害將毒駕行為納入「預防性羈押」事由，即時移除毒駕危害。防止毒駕方法：①拒絕毒品，遠離危險：別因為好奇或朋友慫恿而嘗試毒品，一次染毒可能毀掉一生。②發現毒駕，立即檢舉：若發現朋友或陌生人有毒駕行為，可向警方報案，避免憾事發生。③提升警覺，關心身邊人：家人或朋友若有使用毒品跡象，應及時勸導與協助，避免毒駕釀禍。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=88F93B13A131D196",
+      "isPdf": false,
       "matchedKeywords": []
     },
     {
