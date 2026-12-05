@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-05 15:00",
+  "syncedAt": "2026-12-05 20:54",
   "feeds": [
     {
       "key": "budget",
@@ -34,6 +34,26 @@ window.XICUN_SYNCED_FEEDS = {
     }
   ],
   "items": [
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-12-04",
+      "date": "2026-12-04",
+      "title": "防毒三不三要！「防毒三不」①不接受：不接受陌生人提供的菸品、食品，或飲料。②不涉足：不涉足是非場所，不購買來路不明或價格異常的菸品、食品及飲料。③不食用：不食用來路不明或已開封調製的食品飲料。「防毒三要」①要關心：關心家人及朋友是否出現個性、習慣或外觀異常改變。②要告知：主動告知家人活動地點、時間及同行友人。③要求助：若出現暈眩、不適等情形，立即求助並儘速離開現場。社區齊心反毒害，健康生活有未來！",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=E476956F30F9E4C3",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-12-04",
+      "date": "2026-12-04",
+      "title": "116年臺北市信義區參與式預算提案說明會暨住民大會於115年12月19日（六）下午14時至17時假臺北市信義區行政中心1301會議室（臺北市信義區福德街86號13樓）辦理。凡年滿18歲，且設籍 、就學、就業或居住於臺北市信義區的市民朋友，都可以提案（擇一符合即可），歡迎市民朋友們踴躍報名參加，115年12月1日起開放報名，每場次40人，線上報名掃描海報報名 QR-code，電話報名(02) 2723-9777分機 705 張先生。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=993BE12F39871BA0",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
     {
       "feed": "news",
       "feedLabel": "新聞監控",
@@ -201,26 +221,6 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-06-29",
       "title": "趕快加入「戀戀水綠 臺北水利」官方 LINE，掌握第一手水情資訊。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C9245DBBADC2B525",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-06-27",
-      "date": "2026-06-27",
-      "title": "為嚴懲重罰強力壓制高危害性毒品犯罪，行政院於115年6月25日公告「依托咪酯」及其類似物質為第一級毒品，並自115年6月27日起生效。依托咪酯類毒品升列第一級毒品後，刑責大幅提高，製造、運輸、販賣第一級毒品者，處死刑或無期徒刑，施用第一級毒品者，亦可處6月以上5年以下有期徒刑。由於依托咪酯類毒品絕非一般菸品，不論供給或施用均將面臨嚴厲刑事責任，提醒民眾切勿因外觀新穎或同儕慫恿而誤觸法網、危害自身健康。",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=33743FB123E5848B",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-05-20",
-      "date": "2026-05-20",
-      "title": "施用毒品後駕車（俗稱毒駕）是道路上的隱形殺手，嚴重危害民眾生命、身體及財產安全。為防制毒駕危害將毒駕行為納入「預防性羈押」事由，即時移除毒駕危害。防止毒駕方法：①拒絕毒品，遠離危險：別因為好奇或朋友慫恿而嘗試毒品，一次染毒可能毀掉一生。②發現毒駕，立即檢舉：若發現朋友或陌生人有毒駕行為，可向警方報案，避免憾事發生。③提升警覺，關心身邊人：家人或朋友若有使用毒品跡象，應及時勸導與協助，避免毒駕釀禍。",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=88F93B13A131D196",
       "isPdf": false,
       "matchedKeywords": []
     },
