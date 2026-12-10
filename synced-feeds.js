@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-10 21:37",
+  "syncedAt": "2026-12-11 03:14",
   "feeds": [
     {
       "key": "budget",
@@ -34,6 +34,26 @@ window.XICUN_SYNCED_FEEDS = {
     }
   ],
   "items": [
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-12-10",
+      "date": "2026-12-10",
+      "title": "「116年上半年役男申請服一般替代役」自115年12月15日（星期二）9時起開放線上申請！",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=E1A21D7211F9CA11",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-12-10",
+      "date": "2026-12-10",
+      "title": "115年公路養管費催繳期限至12月31日止，請把握最後期限！務必在12月31日前完成繳費，以免逾期受罰！",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=6D58906E4160D6C4",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
@@ -201,26 +221,6 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-08-03",
       "title": "『強化社會安全網－急難紓困方案』凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽臺北市信義區公所社會課 (02) 2723-9777分機408 許小姐。臺北市信義區公所關心您！",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=93BF8AAE1E78A2BA",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-07-09",
-      "date": "2026-07-09",
-      "title": "慎選打工，別成了運毒幫手！打工求職謹記「六不原則」：不繳錢、不購買、不辦卡、不簽約、證件不離身、不非法工作。標榜「輕鬆高薪」、「代購賺差價」或要求幫忙「拿包裹/領錢」的工作，極可能是詐騙或運毒陷阱，應立即向警方查證。幫忙運毒即使不知情，依「毒品危害防制條例」就算沒使用毒品，幫忙保管或傳送都是犯法，也可能觸犯重罪！如覺得工作或求職內容過於怪異有疑慮，請立即向警察局反映或撥打165反詐騙諮詢專線或110查詢。",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=FB8EA4F92C140831",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-06-29",
-      "date": "2026-06-29",
-      "title": "趕快加入「戀戀水綠 臺北水利」官方 LINE，掌握第一手水情資訊。",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C9245DBBADC2B525",
       "isPdf": false,
       "matchedKeywords": []
     },
