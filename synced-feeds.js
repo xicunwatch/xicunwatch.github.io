@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-11 09:21",
+  "syncedAt": "2026-12-11 15:39",
   "feeds": [
     {
       "key": "budget",
@@ -29,9 +29,8 @@ window.XICUN_SYNCED_FEEDS = {
       "key": "news",
       "label": "新聞監控",
       "url": "https://news.google.com/rss/search?q=%22%E9%84%AD%E9%B4%BB%E9%BA%97%22%20%22%E8%A5%BF%E6%9D%91%E9%87%8C%22%20OR%20%28%22%E4%BF%A1%E7%BE%A9%E5%8D%80%22%20%22%E8%A5%BF%E6%9D%91%E9%87%8C%22%20%E9%87%8C%E9%95%B7%29&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-      "count": 0,
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
+      "count": 1,
+      "ok": true
     }
   ],
   "items": [
@@ -72,6 +71,16 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-12-04",
       "title": "116年臺北市信義區參與式預算提案說明會暨住民大會於115年12月19日（六）下午14時至17時假臺北市信義區行政中心1301會議室（臺北市信義區福德街86號13樓）辦理。凡年滿18歲，且設籍 、就學、就業或居住於臺北市信義區的市民朋友，都可以提案（擇一符合即可），歡迎市民朋友們踴躍報名參加，115年12月1日起開放報名，每場次40人，線上報名掃描海報報名 QR-code，電話報名(02) 2723-9777分機 705 張先生。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=993BE12F39871BA0",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "news",
+      "feedLabel": "新聞監控",
+      "rocDate": "",
+      "date": "2026-11-29",
+      "title": "台北市里長當選人名單與得票數總整理 - 自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Yd0RMRm5sRWFnU1lWQWFKbktHZUFMaS1RUEZtcWNaMWlxeEF2bHlfeFlkVWhPTmRKTmd4QTRVcDZObG5QV1NPTkxTdUxVRmtUYjBhZzVxTk9UUVR2Ql93XzA1bnJJQTZwbXfSAW9BVV95cUxOZ3dJcU9aZ1Z5bHA5NDBWUEJLQ3Y4a25fOHBMWVlqd3d1cFRFUlRvLTB5LVN5UF95YmZENXFYOXRmQk9iNDd0NElGMzFCSXEyOFVkRFl5dHlCQVJVaHd4bUhWU0gxTTR6SFJ3eTAtWkU?oc=5",
       "isPdf": false,
       "matchedKeywords": []
     },
