@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-13 15:51",
+  "syncedAt": "2026-12-13 21:07",
   "feeds": [
     {
       "key": "budget",
@@ -34,6 +34,16 @@ window.XICUN_SYNCED_FEEDS = {
     }
   ],
   "items": [
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-12-13",
+      "date": "2026-12-13",
+      "title": "「116年上半年役男申請服一般替代役」自115年12月15日（星期二）9時起開放線上申請！116年上半年役男申請服一般替代役甄選作業資訊系統網址： https://dca.moi.gov.tw/sugsys",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C97E6E9DE0B2F0B5",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
@@ -211,16 +221,6 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-08-07",
       "title": "『強化社會安全網－急難紓困方案』—凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具申請書、戶籍資料影本及與急難事實之相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽(02)2723-9777分機408臺北市信義區公所社會課許小姐。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=757F707E2F0F95D0",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-08-03",
-      "date": "2026-08-03",
-      "title": "『強化社會安全網－急難紓困方案』凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽臺北市信義區公所社會課 (02) 2723-9777分機408 許小姐。臺北市信義區公所關心您！",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=93BF8AAE1E78A2BA",
       "isPdf": false,
       "matchedKeywords": []
     },
