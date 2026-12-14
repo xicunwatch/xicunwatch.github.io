@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-14 16:07",
+  "syncedAt": "2026-12-14 21:47",
   "feeds": [
     {
       "key": "budget",
@@ -37,8 +37,8 @@ window.XICUN_SYNCED_FEEDS = {
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
-      "rocDate": "115-12-13",
-      "date": "2026-12-13",
+      "rocDate": "115-12-14",
+      "date": "2026-12-14",
       "title": "「116年上半年役男申請服一般替代役」自115年12月15日（星期二）9時起開放線上申請！116年上半年役男申請服一般替代役甄選作業資訊系統網址： https://dca.moi.gov.tw/sugsys",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C97E6E9DE0B2F0B5",
       "isPdf": false,
