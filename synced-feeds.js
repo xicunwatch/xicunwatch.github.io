@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-19 20:36",
+  "syncedAt": "2026-12-20 02:30",
   "feeds": [
     {
       "key": "budget",
@@ -29,8 +29,9 @@ window.XICUN_SYNCED_FEEDS = {
       "key": "news",
       "label": "新聞監控",
       "url": "https://news.google.com/rss/search?q=%22%E9%84%AD%E9%B4%BB%E9%BA%97%22%20%22%E8%A5%BF%E6%9D%91%E9%87%8C%22%20OR%20%28%22%E4%BF%A1%E7%BE%A9%E5%8D%80%22%20%22%E8%A5%BF%E6%9D%91%E9%87%8C%22%20%E9%87%8C%E9%95%B7%29&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-      "count": 1,
-      "ok": true
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     }
   ],
   "items": [
@@ -85,32 +86,12 @@ window.XICUN_SYNCED_FEEDS = {
       "matchedKeywords": []
     },
     {
-      "feed": "news",
-      "feedLabel": "新聞監控",
-      "rocDate": "",
-      "date": "2026-11-29",
-      "title": "台北市里長當選人名單與得票數總整理 - 自由時報",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Yd0RMRm5sRWFnU1lWQWFKbktHZUFMaS1RUEZtcWNaMWlxeEF2bHlfeFlkVWhPTmRKTmd4QTRVcDZObG5QV1NPTkxTdUxVRmtUYjBhZzVxTk9UUVR2Ql93XzA1bnJJQTZwbXfSAW9BVV95cUxOZ3dJcU9aZ1Z5bHA5NDBWUEJLQ3Y4a25fOHBMWVlqd3d1cFRFUlRvLTB5LVN5UF95YmZENXFYOXRmQk9iNDd0NElGMzFCSXEyOFVkRFl5dHlCQVJVaHd4bUhWU0gxTTR6SFJ3eTAtWkU?oc=5",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
       "rocDate": "115-11-19",
       "date": "2026-11-19",
       "title": "免費毒品危害防制諮詢專線：0800-770885（0800-請您幫幫我）。《辨別新興毒品五招》新興毒品常以零食、飲料或菸彈偽裝，辨識時可留意以下重點：①拆封重包裝：包裝有二次封口或破損痕跡。②特殊造型仿名牌：外包裝仿冒知名零食、飲料或潮牌圖案。③無清楚標示：無清楚標示食品內容：缺乏成分表、製造廠商及檢驗標示。④標榜神奇功效：宣稱快速提神、減肥、舒壓或迷幻效果。⑤ 來路不明菸品菸油：尤其是電子煙彈、煙油或不明粉末與膠囊。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=F6FBD7B9F65E4D92",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-11-18",
-      "date": "2026-11-18",
-      "title": "116年臺北市信義區參與式預算提案說明會暨住民大會開跑！115年12月1日起開放報名，每場次40人，線上報名掃描海報報名 QR-code，電話報名(02) 2723-9777分機 705 張先生。活動時間115年12月19日（六）下午14時至17時假臺北市信義區行政中心1301會議室（臺北市信義區福德街86號13樓）辦理。凡年滿18歲，且設籍 、就學、就業或居住於臺北市信義區的市民朋友，都可以提案（擇一符合即可），歡迎市民朋友們踴躍報名參加，一同討論信義區的未來！",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=328B6EA669222F4C",
       "isPdf": false,
       "matchedKeywords": []
     },
@@ -221,6 +202,16 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-08-07",
       "title": "『強化社會安全網－急難紓困方案』—凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具申請書、戶籍資料影本及與急難事實之相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽(02)2723-9777分機408臺北市信義區公所社會課許小姐。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=757F707E2F0F95D0",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-08-03",
+      "date": "2026-08-03",
+      "title": "『強化社會安全網－急難紓困方案』凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽臺北市信義區公所社會課 (02) 2723-9777分機408 許小姐。臺北市信義區公所關心您！",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=93BF8AAE1E78A2BA",
       "isPdf": false,
       "matchedKeywords": []
     },
