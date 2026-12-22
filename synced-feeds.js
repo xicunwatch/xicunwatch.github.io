@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-22 20:47",
+  "syncedAt": "2026-12-23 02:41",
   "feeds": [
     {
       "key": "budget",
@@ -29,8 +29,9 @@ window.XICUN_SYNCED_FEEDS = {
       "key": "news",
       "label": "新聞監控",
       "url": "https://news.google.com/rss/search?q=%22%E9%84%AD%E9%B4%BB%E9%BA%97%22%20%22%E8%A5%BF%E6%9D%91%E9%87%8C%22%20OR%20%28%22%E4%BF%A1%E7%BE%A9%E5%8D%80%22%20%22%E8%A5%BF%E6%9D%91%E9%87%8C%22%20%E9%87%8C%E9%95%B7%29&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-      "count": 1,
-      "ok": true
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
     }
   ],
   "items": [
@@ -71,16 +72,6 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-12-04",
       "title": "防毒三不三要！「防毒三不」①不接受：不接受陌生人提供的菸品、食品，或飲料。②不涉足：不涉足是非場所，不購買來路不明或價格異常的菸品、食品及飲料。③不食用：不食用來路不明或已開封調製的食品飲料。「防毒三要」①要關心：關心家人及朋友是否出現個性、習慣或外觀異常改變。②要告知：主動告知家人活動地點、時間及同行友人。③要求助：若出現暈眩、不適等情形，立即求助並儘速離開現場。社區齊心反毒害，健康生活有未來！",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=E476956F30F9E4C3",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "news",
-      "feedLabel": "新聞監控",
-      "rocDate": "",
-      "date": "2026-11-29",
-      "title": "台北市里長當選人名單與得票數總整理 - 自由時報",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Yd0RMRm5sRWFnU1lWQWFKbktHZUFMaS1RUEZtcWNaMWlxeEF2bHlfeFlkVWhPTmRKTmd4QTRVcDZObG5QV1NPTkxTdUxVRmtUYjBhZzVxTk9UUVR2Ql93XzA1bnJJQTZwbXfSAW9BVV95cUxOZ3dJcU9aZ1Z5bHA5NDBWUEJLQ3Y4a25fOHBMWVlqd3d1cFRFUlRvLTB5LVN5UF95YmZENXFYOXRmQk9iNDd0NElGMzFCSXEyOFVkRFl5dHlCQVJVaHd4bUhWU0gxTTR6SFJ3eTAtWkU?oc=5",
       "isPdf": false,
       "matchedKeywords": []
     },
