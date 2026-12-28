@@ -2,14 +2,15 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-28 20:50",
+  "syncedAt": "2026-12-29 02:42",
   "feeds": [
     {
       "key": "budget",
       "label": "經費公告",
       "url": "https://li.taipei/News.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF",
-      "count": 20,
-      "ok": true
+      "count": 0,
+      "ok": false,
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "key": "bulletin",
@@ -135,36 +136,6 @@ window.XICUN_SYNCED_FEEDS = {
       "matchedKeywords": []
     },
     {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "115-08-26",
-      "date": "2026-08-26",
-      "title": "西村里115年成果季報表(4-6月)",
-      "url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L3JlbGZpbGUvMTQwNjkvOTcwMDUwNC9kYzM5ODNmYy04NWM4LTRiOWYtOTQ2Zi1lYWUzOTZkYjUyYzMucGRm&n=MDEt6KW%2f5p2R6YeMMTE15bm05oiQ5p6c5a2j5aCx6KGoKDQtNuaciCkucGRm&icon=.pdf",
-      "isPdf": true,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "115-08-26",
-      "date": "2026-08-26",
-      "title": "西村里115年成果季報表(1-3月)",
-      "url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L3JlbGZpbGUvMTQwNjkvOTcwMDUwMi9hZDE2NGM4NS04ODFlLTQ0ODUtYTNiMy03MDc4OGI5ZDNhNGMucGRm&n=MDEt6KW%2f5p2R6YeMMTE15bm05oiQ5p6c5a2j5aCx6KGoKDEtM%2baciCkucGRm&icon=.pdf",
-      "isPdf": true,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "115-08-26",
-      "date": "2026-08-26",
-      "title": "西村里115年上半年度辦理情形公告表",
-      "url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L3JlbGZpbGUvMTQwNjkvOTcwMDQ5OS8yMGMyMjk4Yi1kYTljLTRlNjUtYjE1Yy05YzM3M2EwNzI0MmMucGRm&n=MDEt6KW%2f5p2R6YeMMTE15bm05LiK5Y2K5bm05bqm6L6m55CG5oOF5b2i5YWs5ZGK6KGoLnBkZg%3d%3d&icon=.pdf",
-      "isPdf": true,
-      "matchedKeywords": []
-    },
-    {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
       "rocDate": "115-08-26",
@@ -225,16 +196,6 @@ window.XICUN_SYNCED_FEEDS = {
       "matchedKeywords": []
     },
     {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "115-02-12",
-      "date": "2026-02-12",
-      "title": "114年西村里建經費辦理成果報表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=541966D67092F48C",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
       "feed": "meetings",
       "feedLabel": "工作會報",
       "rocDate": "115-02-12",
@@ -245,100 +206,12 @@ window.XICUN_SYNCED_FEEDS = {
       "matchedKeywords": []
     },
     {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "115-01-29",
-      "date": "2026-01-29",
-      "title": "臺北巿信義區西村里114度里鄰建設服務經費收支結算表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=F537F25B1B424630",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "115-01-29",
-      "date": "2026-01-29",
-      "title": "臺北市信義區西村里114年資源回收活動",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=E1724F91306F6F4C",
-      "isPdf": false,
-      "matchedKeywords": [
-        "資源回收"
-      ]
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "115-01-29",
-      "date": "2026-01-29",
-      "title": "臺北市信義區西村里114年度睦鄰互助聯誼活動經費概算表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=81DB22E21119CEB4",
-      "isPdf": false,
-      "matchedKeywords": [
-        "睦鄰"
-      ]
-    },
-    {
       "feed": "meetings",
       "feedLabel": "工作會報",
       "rocDate": "114-02-10",
       "date": "2025-02-10",
       "title": "臺北市信義區114年上半年西村里鄰工作會報會議紀錄",
       "url": "https://li.taipei/News_Content.aspx?n=62F94D90910A7641&sms=60F627357A938927&s=ECAE2D6C41BC5838",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "114-01-09",
-      "date": "2025-01-09",
-      "title": "臺北市信義區西村里113年度資源回收宣導活動經費支出明細表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=48350DE169190248",
-      "isPdf": false,
-      "matchedKeywords": [
-        "資源回收"
-      ]
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-12-31",
-      "date": "2024-12-31",
-      "title": "113年度西村里睦鄰活動",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=EDEE10A933746C66",
-      "isPdf": false,
-      "matchedKeywords": [
-        "睦鄰"
-      ]
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-12-26",
-      "date": "2024-12-26",
-      "title": "臺北市信義區西村里經費收支結算表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=7B3CC4755B781088",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-12-26",
-      "date": "2024-12-26",
-      "title": "臺北市信義區西村里113年度成果報表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=DD9D4DB1E0CF4A51",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-12-26",
-      "date": "2024-12-26",
-      "title": "臺北市信義區西村里113年下半年度辦理情形公告表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=069930559573ADBA",
       "isPdf": false,
       "matchedKeywords": []
     },
@@ -413,76 +286,6 @@ window.XICUN_SYNCED_FEEDS = {
       "matchedKeywords": []
     },
     {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-06-20",
-      "date": "2024-06-20",
-      "title": "臺北市信義區西村里113年度第2季里鄰建設經費辦理情形公告表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=3FBB1DD723CB0A27",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-06-20",
-      "date": "2024-06-20",
-      "title": "臺北市信義區西村里113年度第1季里鄰建設經費辦理情形公告表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=8C141CC289585895",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-06-20",
-      "date": "2024-06-20",
-      "title": "臺北市信義區西村里113年上半年度里鄰建設服務經費辦理情形公告表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=FCBD9CF6161854CE",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-01-15",
-      "date": "2024-01-15",
-      "title": "臺北市信義區西村里112 年度里鄰建設服務經費收支結算表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=7ED71AF64BCFB295",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-01-15",
-      "date": "2024-01-15",
-      "title": "臺北市信義區西村里112 年度里鄰建設服務經費年報表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=F84ED98EBAEB953C",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-01-15",
-      "date": "2024-01-15",
-      "title": "臺北市信義區西村里112年度「里鄰建設服務經費」辦理成果下半年報表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=E8F36E99CAA16D3E",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "112-07-01",
-      "date": "2023-07-01",
-      "title": "臺北市信義區西村里112年度「里鄰建設服務經費」辦理成果上半年報表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=9C86D5B06855CC48",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
       "feed": "meetings",
       "feedLabel": "工作會報",
       "rocDate": "112-01-31",
@@ -499,16 +302,6 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2022-10-19",
       "title": "臺北市信義區111年第2次西村里里鄰工作會報會議紀錄",
       "url": "https://li.taipei/News_Content.aspx?n=62F94D90910A7641&sms=60F627357A938927&s=E79A5C506FF720F6",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "109-07-27",
-      "date": "2020-07-27",
-      "title": "臺北市信義區西村里109上半年度「里鄰建設服務經費」辦理情形公告表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=42BC62E54CD7C0ED",
       "isPdf": false,
       "matchedKeywords": []
     }
