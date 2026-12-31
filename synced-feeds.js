@@ -2,13 +2,13 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-31 07:24",
+  "syncedAt": "2026-12-31 13:33",
   "feeds": [
     {
       "key": "budget",
       "label": "經費公告",
       "url": "https://li.taipei/News.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF",
-      "count": 20,
+      "count": 19,
       "ok": true
     },
     {
@@ -22,7 +22,7 @@ window.XICUN_SYNCED_FEEDS = {
       "key": "meetings",
       "label": "工作會報",
       "url": "https://li.taipei/News.aspx?n=62F94D90910A7641&sms=60F627357A938927",
-      "count": 11,
+      "count": 10,
       "ok": true
     },
     {
@@ -107,16 +107,6 @@ window.XICUN_SYNCED_FEEDS = {
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
-      "rocDate": "115-10-14",
-      "date": "2026-10-14",
-      "title": "戀戀水綠 臺北水利 好友募集中! 訂閱水情警報器 地方水情即時通知~",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=CCC6C87FF14A776E",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
       "rocDate": "115-10-12",
       "date": "2026-10-12",
       "title": "拒絕所有菸品，大家一起來！別被加味菸品騙了，菸草公司行銷伎倆：①加味菸品，弱化危害意識。②魅惑行銷，營造流行歡樂與「大家都在抽」的假象。③欺騙包裝，搭配卡通或可愛圖案與亮麗包裝，讓人愛不釋手。衛福部呼籲青少年勇於拒菸，任何形式的菸草及尼古丁產品都有害健康，家長多留意孩子是否有不明的裝置、不明的氣味、不明的花費或驟變的行為，及早發現、適時關懷，並善用免費戒菸專線0800-636363，共同營造一個無菸、友善的學習環境。",
@@ -167,26 +157,6 @@ window.XICUN_SYNCED_FEEDS = {
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
-      "rocDate": "115-08-26",
-      "date": "2026-08-26",
-      "title": "為感謝國軍官兵保家衛國之辛勞，彰顯役男服役榮譽感，臺北市政府推出 115年「國軍守護．榮耀同行」敬軍活動，自 115 年9月1日至12月31日，整合場館、活動及交通等多元優惠措施，期透過公私協力共同營造尊崇國軍、敬軍愛軍之友善氛圍。國軍官兵持本人軍人服務證（替代役役男身分證），眷屬持軍人眷補證，均可攜帶親友人數依各場館及活動提供優惠人數為準）。活動詳情請至115年「國軍守護．榮耀同行」敬軍活動官網查詢 https://military-appreciation.docms.gov.taipei/appreciation",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=EFA53A783F6E4C0A",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-08-25",
-      "date": "2026-08-25",
-      "title": "為向守護國家安全的國軍官兵，以及投入民防、救災與公共服務的替代役役男，表達臺北的尊重與謝意。臺北市政府自115年9月1日至12月31日推出115年「國軍守護．榮耀同行」敬軍活動，整合場館、活動及交通等多元優惠措施，期透過公私協力共同營造尊崇國軍、敬軍愛軍之友善氛圍。適用對象為國軍官兵、替代役役男及眷屬。活動詳情請至115年「國軍守護．榮耀同行」敬軍活動官網查詢 https://military-appreciation.docms.gov.taipei/appreciation",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=6384EE91551C7BA0",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
       "rocDate": "115-08-11",
       "date": "2026-08-11",
       "title": "青春無毒，才是真酷！毒品來源有網路交友APP、社群平台、校園周邊，朋友引誘。毒品沒有毒性輕重的區別，都會傷害使用者的身心健康。每個生命都是珍貴的，但總會面臨各種壓力與誘惑，做正確的決定，千萬不要踏出錯誤的第一步。家庭關懷多一分，毒品危害少一分，除了自己避免毒害外，也應適時伸出友誼之手關懷協助周遭親友遠離毒品。守護孩子的未來，從認真的傾聽開始，多聊聊、多留意、多陪伴，守護自己與家人避免為毒所害。",
@@ -221,6 +191,36 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-07-09",
       "title": "慎選打工，別成了運毒幫手！打工求職謹記「六不原則」：不繳錢、不購買、不辦卡、不簽約、證件不離身、不非法工作。標榜「輕鬆高薪」、「代購賺差價」或要求幫忙「拿包裹/領錢」的工作，極可能是詐騙或運毒陷阱，應立即向警方查證。幫忙運毒即使不知情，依「毒品危害防制條例」就算沒使用毒品，幫忙保管或傳送都是犯法，也可能觸犯重罪！如覺得工作或求職內容過於怪異有疑慮，請立即向警察局反映或撥打165反詐騙諮詢專線或110查詢。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=FB8EA4F92C140831",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-06-29",
+      "date": "2026-06-29",
+      "title": "趕快加入「戀戀水綠 臺北水利」官方 LINE，掌握第一手水情資訊。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C9245DBBADC2B525",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-06-27",
+      "date": "2026-06-27",
+      "title": "為嚴懲重罰強力壓制高危害性毒品犯罪，行政院於115年6月25日公告「依托咪酯」及其類似物質為第一級毒品，並自115年6月27日起生效。依托咪酯類毒品升列第一級毒品後，刑責大幅提高，製造、運輸、販賣第一級毒品者，處死刑或無期徒刑，施用第一級毒品者，亦可處6月以上5年以下有期徒刑。由於依托咪酯類毒品絕非一般菸品，不論供給或施用均將面臨嚴厲刑事責任，提醒民眾切勿因外觀新穎或同儕慫恿而誤觸法網、危害自身健康。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=33743FB123E5848B",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-05-20",
+      "date": "2026-05-20",
+      "title": "施用毒品後駕車（俗稱毒駕）是道路上的隱形殺手，嚴重危害民眾生命、身體及財產安全。為防制毒駕危害將毒駕行為納入「預防性羈押」事由，即時移除毒駕危害。防止毒駕方法：①拒絕毒品，遠離危險：別因為好奇或朋友慫恿而嘗試毒品，一次染毒可能毀掉一生。②發現毒駕，立即檢舉：若發現朋友或陌生人有毒駕行為，可向警方報案，避免憾事發生。③提升警覺，關心身邊人：家人或朋友若有使用毒品跡象，應及時勸導與協助，避免毒駕釀禍。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=88F93B13A131D196",
       "isPdf": false,
       "matchedKeywords": []
     },
@@ -443,56 +443,6 @@ window.XICUN_SYNCED_FEEDS = {
       "matchedKeywords": []
     },
     {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-01-15",
-      "date": "2024-01-15",
-      "title": "臺北市信義區西村里112 年度里鄰建設服務經費收支結算表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=7ED71AF64BCFB295",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-01-15",
-      "date": "2024-01-15",
-      "title": "臺北市信義區西村里112 年度里鄰建設服務經費年報表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=F84ED98EBAEB953C",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "113-01-15",
-      "date": "2024-01-15",
-      "title": "臺北市信義區西村里112年度「里鄰建設服務經費」辦理成果下半年報表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=E8F36E99CAA16D3E",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "budget",
-      "feedLabel": "經費公告",
-      "rocDate": "112-07-01",
-      "date": "2023-07-01",
-      "title": "臺北市信義區西村里112年度「里鄰建設服務經費」辦理成果上半年報表",
-      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=9C86D5B06855CC48",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "meetings",
-      "feedLabel": "工作會報",
-      "rocDate": "112-01-31",
-      "date": "2023-01-31",
-      "title": "臺北市信義區112年第1次西村里里鄰工作會報會議紀錄",
-      "url": "https://li.taipei/News_Content.aspx?n=62F94D90910A7641&sms=60F627357A938927&s=61391FF6B4D279A0",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
       "feed": "meetings",
       "feedLabel": "工作會報",
       "rocDate": "111-10-19",
@@ -511,6 +461,42 @@ window.XICUN_SYNCED_FEEDS = {
       "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=42BC62E54CD7C0ED",
       "isPdf": false,
       "matchedKeywords": []
+    },
+    {
+      "feed": "budget",
+      "feedLabel": "經費公告",
+      "rocDate": "109-01-31",
+      "date": "2020-01-31",
+      "title": "1 0 8 年度西村里第1次睦鄰聯誼活動成果",
+      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=BC1C5807FE3BAC27",
+      "isPdf": false,
+      "matchedKeywords": [
+        "睦鄰"
+      ]
+    },
+    {
+      "feed": "budget",
+      "feedLabel": "經費公告",
+      "rocDate": "105-04-25",
+      "date": "2016-04-25",
+      "title": "臺北市信義區西村里105年度睦鄰互助活動費用概算表",
+      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=1AD1A748D0F1D77D",
+      "isPdf": false,
+      "matchedKeywords": [
+        "睦鄰"
+      ]
+    },
+    {
+      "feed": "budget",
+      "feedLabel": "經費公告",
+      "rocDate": "105-04-25",
+      "date": "2016-04-25",
+      "title": "臺北市信義區西村里105年度睦鄰互助活動實施計畫表",
+      "url": "https://li.taipei/News_Content.aspx?n=162DE844F7EE9F6C&sms=22C3979E4EC1D3CF&s=C0C65FC7B74583FD",
+      "isPdf": false,
+      "matchedKeywords": [
+        "睦鄰"
+      ]
     }
   ]
 };
