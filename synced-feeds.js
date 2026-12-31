@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2026-12-31 13:33",
+  "syncedAt": "2026-12-31 22:03",
   "feeds": [
     {
       "key": "budget",
@@ -34,6 +34,16 @@ window.XICUN_SYNCED_FEEDS = {
     }
   ],
   "items": [
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-12-31",
+      "date": "2026-12-31",
+      "title": "臺北市敬老卡、愛心卡換發二代卡作業，將自116年1月4日起開放申請，推薦在家【線上網路申請】或【線上郵寄申請】更省力，「線上申辦最快2週可領卡」、「郵寄申領便利到家」，鼓勵多加使用線上及郵寄申辦。 其餘申請方式、換領卡流程及舊卡餘額轉入方式詳見圖卡說明。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=8212DF7791F5614B",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
@@ -167,40 +177,10 @@ window.XICUN_SYNCED_FEEDS = {
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
-      "rocDate": "115-08-07",
-      "date": "2026-08-07",
-      "title": "『強化社會安全網－急難紓困方案』—凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具申請書、戶籍資料影本及與急難事實之相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽(02)2723-9777分機408臺北市信義區公所社會課許小姐。",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=757F707E2F0F95D0",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-08-03",
-      "date": "2026-08-03",
-      "title": "『強化社會安全網－急難紓困方案』凡家庭成員於3個月內發生急迫性變故，如死亡、失蹤、罹患重傷病（需1個月以上治療或療養且無法工作）、失業(非負擔家庭主要生計者除外)等，致家庭無足資維持基本生計而陷於困境者，得檢具相關證明文件，向居住地區公所申請強化社會安全網—急難紓困實施方案。信義區申請者需實際居住信義區，並經公所訪視評估，詳情請洽臺北市信義區公所社會課 (02) 2723-9777分機408 許小姐。臺北市信義區公所關心您！",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=93BF8AAE1E78A2BA",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
       "rocDate": "115-07-09",
       "date": "2026-07-09",
       "title": "慎選打工，別成了運毒幫手！打工求職謹記「六不原則」：不繳錢、不購買、不辦卡、不簽約、證件不離身、不非法工作。標榜「輕鬆高薪」、「代購賺差價」或要求幫忙「拿包裹/領錢」的工作，極可能是詐騙或運毒陷阱，應立即向警方查證。幫忙運毒即使不知情，依「毒品危害防制條例」就算沒使用毒品，幫忙保管或傳送都是犯法，也可能觸犯重罪！如覺得工作或求職內容過於怪異有疑慮，請立即向警察局反映或撥打165反詐騙諮詢專線或110查詢。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=FB8EA4F92C140831",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
-      "rocDate": "115-06-29",
-      "date": "2026-06-29",
-      "title": "趕快加入「戀戀水綠 臺北水利」官方 LINE，掌握第一手水情資訊。",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=C9245DBBADC2B525",
       "isPdf": false,
       "matchedKeywords": []
     },
@@ -221,6 +201,26 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-05-20",
       "title": "施用毒品後駕車（俗稱毒駕）是道路上的隱形殺手，嚴重危害民眾生命、身體及財產安全。為防制毒駕危害將毒駕行為納入「預防性羈押」事由，即時移除毒駕危害。防止毒駕方法：①拒絕毒品，遠離危險：別因為好奇或朋友慫恿而嘗試毒品，一次染毒可能毀掉一生。②發現毒駕，立即檢舉：若發現朋友或陌生人有毒駕行為，可向警方報案，避免憾事發生。③提升警覺，關心身邊人：家人或朋友若有使用毒品跡象，應及時勸導與協助，避免毒駕釀禍。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=88F93B13A131D196",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-05-04",
+      "date": "2026-05-04",
+      "title": "「臺北市防災立即 go」防災手冊",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=8D1493D4488A04DD",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-04-21",
+      "date": "2026-04-21",
+      "title": "毒駕導致意識混亂，影響車輛控制行駛，嚴重危害用路人安全。毒品唾液快篩上路執法，全力打擊毒駕危害，毒駕處3年以下有期徒刑，得併科30萬元以下罰金。致人於死者，處3年以上10年以下有期徒刑，得併科200萬元以下罰金。致重傷者，處1年以上7年以下有期徒刑，得併科100萬元以下罰金，累犯加重處罰。拒檢、拒測處新臺幣18萬元罰鍰，當場移置保管該汽機車、吊銷其駕駛執照。如肇事致人重傷或死亡者，吊銷其駕駛執照，並不得再考領。",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=81B7629899956E9B",
       "isPdf": false,
       "matchedKeywords": []
     },
