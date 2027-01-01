@@ -2,7 +2,7 @@
 window.XICUN_SYNCED_FEEDS = {
   "sourceName": "臺北市鄰里服務網（西村里專區）＋ 公開新聞監控",
   "sourceUrl": "https://li.taipei/cp.aspx?n=F836E18842FCE2FA",
-  "syncedAt": "2027-01-01 13:53",
+  "syncedAt": "2027-01-01 22:42",
   "feeds": [
     {
       "key": "budget",
@@ -29,8 +29,9 @@ window.XICUN_SYNCED_FEEDS = {
       "key": "news",
       "label": "新聞監控",
       "url": "https://news.google.com/rss/search?q=%22%E9%84%AD%E9%B4%BB%E9%BA%97%22%20%22%E8%A5%BF%E6%9D%91%E9%87%8C%22%20OR%20%28%22%E4%BF%A1%E7%BE%A9%E5%8D%80%22%20%22%E8%A5%BF%E6%9D%91%E9%87%8C%22%20%E9%87%8C%E9%95%B7%29&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-      "count": 1,
-      "ok": true
+      "count": 0,
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     }
   ],
   "items": [
@@ -67,30 +68,10 @@ window.XICUN_SYNCED_FEEDS = {
     {
       "feed": "bulletin",
       "feedLabel": "里公布欄",
-      "rocDate": "115-12-10",
-      "date": "2026-12-10",
-      "title": "115年公路養管費催繳期限至12月31日止，請把握最後期限！務必在12月31日前完成繳費，以免逾期受罰！",
-      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=6D58906E4160D6C4",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "bulletin",
-      "feedLabel": "里公布欄",
       "rocDate": "115-12-04",
       "date": "2026-12-04",
       "title": "防毒三不三要！「防毒三不」①不接受：不接受陌生人提供的菸品、食品，或飲料。②不涉足：不涉足是非場所，不購買來路不明或價格異常的菸品、食品及飲料。③不食用：不食用來路不明或已開封調製的食品飲料。「防毒三要」①要關心：關心家人及朋友是否出現個性、習慣或外觀異常改變。②要告知：主動告知家人活動地點、時間及同行友人。③要求助：若出現暈眩、不適等情形，立即求助並儘速離開現場。社區齊心反毒害，健康生活有未來！",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=E476956F30F9E4C3",
-      "isPdf": false,
-      "matchedKeywords": []
-    },
-    {
-      "feed": "news",
-      "feedLabel": "新聞監控",
-      "rocDate": "",
-      "date": "2026-11-29",
-      "title": "台北市里長當選人名單與得票數總整理 - 自由時報",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Yd0RMRm5sRWFnU1lWQWFKbktHZUFMaS1RUEZtcWNaMWlxeEF2bHlfeFlkVWhPTmRKTmd4QTRVcDZObG5QV1NPTkxTdUxVRmtUYjBhZzVxTk9UUVR2Ql93XzA1bnJJQTZwbXfSAW9BVV95cUxOZ3dJcU9aZ1Z5bHA5NDBWUEJLQ3Y4a25fOHBMWVlqd3d1cFRFUlRvLTB5LVN5UF95YmZENXFYOXRmQk9iNDd0NElGMzFCSXEyOFVkRFl5dHlCQVJVaHd4bUhWU0gxTTR6SFJ3eTAtWkU?oc=5",
       "isPdf": false,
       "matchedKeywords": []
     },
@@ -221,6 +202,16 @@ window.XICUN_SYNCED_FEEDS = {
       "date": "2026-04-21",
       "title": "毒駕導致意識混亂，影響車輛控制行駛，嚴重危害用路人安全。毒品唾液快篩上路執法，全力打擊毒駕危害，毒駕處3年以下有期徒刑，得併科30萬元以下罰金。致人於死者，處3年以上10年以下有期徒刑，得併科200萬元以下罰金。致重傷者，處1年以上7年以下有期徒刑，得併科100萬元以下罰金，累犯加重處罰。拒檢、拒測處新臺幣18萬元罰鍰，當場移置保管該汽機車、吊銷其駕駛執照。如肇事致人重傷或死亡者，吊銷其駕駛執照，並不得再考領。",
       "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=81B7629899956E9B",
+      "isPdf": false,
+      "matchedKeywords": []
+    },
+    {
+      "feed": "bulletin",
+      "feedLabel": "里公布欄",
+      "rocDate": "115-03-13",
+      "date": "2026-03-13",
+      "title": "經濟部115年度「住宅家電汰舊換新節能補助」鼓勵住宅冷氣、冰箱汰舊換新，補助購買期間至115年12月31日止，民眾購買一級能效產品每台補助3,000元，但補助購買期間屆滿前，如補助款預算即將用罄，經濟部將會依規定公告終止補助及提前截止受理申請補助。補助申請文件：補助申請表（網路申請免附）、身分證件、存摺、裝機地址電費單、統一發票、產品保證書或保固卡、廢四機回收聯單。「住宅家電汰舊換新節能補助」專屬網站：https://save3000.moeaea.gov.tw",
+      "url": "https://li.taipei/News_Content.aspx?n=201C9A10F3BFA297&sms=EF042250E10B7F6C&s=8DE4543DAA9AE08A",
       "isPdf": false,
       "matchedKeywords": []
     },
